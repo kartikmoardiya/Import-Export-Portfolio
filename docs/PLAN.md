@@ -93,6 +93,14 @@ Home, About, Products (all categories), Category page (products in it), Product 
 
 | Date | Decision | By |
 |---|---|---|
+| 30 Nov | No prices shown, "Request price" button | Kartik |
+| 30 Nov | Palette plum + saffron (from design proposal) until logo is ready | Kartik |
+| 30 Nov | Lenis smooth scroll on desktop only | Kartik |
+| 30 Nov | English only at launch, Arabic later | Kartik |
+| 30 Nov | Ring icon placeholders until real photos | Kartik |
+| 30 Nov | Generic product names; size in specs and SEO title | Kartik |
+| 30 Nov | Fried onion: 3 products for now | Kartik |
+| 30 Nov | Merge feature/setup-admin-auth into development after Atlas login test | Kartik |
 | 29 Nov | Site name is Jay Dwarkesh; Kruvix was a demo name | Kartik |
 | 29 Nov | Claude keeps the tracker Tasks sheet updated without being asked | Kartik |
 | 29 Nov | Discuss in Gujarati, all prompts in English | Kartik |
