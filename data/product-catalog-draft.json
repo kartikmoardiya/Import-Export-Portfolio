@@ -1,0 +1,4838 @@
+{
+  "_note": "DRAFT. Planned categories and generic industry product types for Jay Dwarkesh. All spec values are empty on purpose: fill in real values before import. No images. Not imported into the database yet. Descriptions are original and make no certificate, grade or number claims.",
+  "version": 1,
+  "generatedFor": "Prompt 02",
+  "specFieldGroups": [
+    "Product",
+    "Quality",
+    "Microbiology",
+    "Packing",
+    "Trade",
+    "Use"
+  ],
+  "categories": [
+    {
+      "slug": "dehydrated-onion",
+      "name": "Dehydrated Onion",
+      "parent": null,
+      "sortOrder": 1,
+      "description": "Air-dried onion in cut sizes from large kibbled pieces to fine powder, in three varieties for food makers, spice blenders and traders."
+    },
+    {
+      "slug": "white-onion",
+      "name": "Dehydrated White Onion",
+      "parent": "dehydrated-onion",
+      "sortOrder": 1,
+      "description": "Mild, pale white onion, the most widely used variety in sauces, soups, snacks and seasoning mixes."
+    },
+    {
+      "slug": "red-onion",
+      "name": "Dehydrated Red Onion",
+      "parent": "dehydrated-onion",
+      "sortOrder": 2,
+      "description": "Deeper-flavoured red onion with a stronger aroma and a warm tint for dishes where colour and bite matter."
+    },
+    {
+      "slug": "pink-onion",
+      "name": "Dehydrated Pink Onion",
+      "parent": "dehydrated-onion",
+      "sortOrder": 3,
+      "description": "Pink onion with a bold, slightly sweet taste, a favourite for pungent curries and ready-meal bases."
+    },
+    {
+      "slug": "toasted-onion",
+      "name": "Toasted Onion",
+      "parent": null,
+      "sortOrder": 2,
+      "description": "Dehydrated onion roasted to a golden brown for a deep, savoury, caramel-like flavour."
+    },
+    {
+      "slug": "fried-onion",
+      "name": "Fried Onion",
+      "parent": null,
+      "sortOrder": 3,
+      "description": "Ready-to-use crispy onion for toppings, biryani, burgers and snack mixes."
+    },
+    {
+      "slug": "dehydrated-garlic",
+      "name": "Dehydrated Garlic",
+      "parent": null,
+      "sortOrder": 4,
+      "description": "Dried garlic in flakes, chopped, minced, granule and powder cuts, strong and aromatic, for spice blends and processed foods."
+    }
+  ],
+  "products": [
+    {
+      "slug": "dehydrated-white-onion-kibbled",
+      "name": "Dehydrated White Onion Kibbled",
+      "category": "white-onion",
+      "form": "kibbled",
+      "shortDescription": "Coarse, irregular white onion pieces with a hearty bite. Rehydrates well in soups, stews and slow-cooked gravies.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 1,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-white-onion-chopped",
+      "name": "Dehydrated White Onion Chopped",
+      "category": "white-onion",
+      "form": "chopped",
+      "shortDescription": "Evenly cut white onion pieces that stay visible in the finished dish. A good fit for ready meals, noodle cups and dry soup mixes.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 2,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-white-onion-minced",
+      "name": "Dehydrated White Onion Minced",
+      "category": "white-onion",
+      "form": "minced",
+      "shortDescription": "Small, uniform white onion pieces that blend into sauces, dips and fillings while still adding body.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 3,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-white-onion-granules",
+      "name": "Dehydrated White Onion Granules",
+      "category": "white-onion",
+      "form": "granules",
+      "shortDescription": "Free-flowing white onion granules that dissolve quickly. Easy to dose in spice blends, marinades and snack seasoning.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 4,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-white-onion-powder",
+      "name": "Dehydrated White Onion Powder",
+      "category": "white-onion",
+      "form": "powder",
+      "shortDescription": "Finely ground white onion that mixes evenly into dry blends, batters and instant foods for steady flavour.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "purity",
+          "label": "Purity",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 5,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-red-onion-kibbled",
+      "name": "Dehydrated Red Onion Kibbled",
+      "category": "red-onion",
+      "form": "kibbled",
+      "shortDescription": "Coarse, irregular red onion pieces with a hearty bite. Rehydrates well in soups, stews and slow-cooked gravies.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 6,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-red-onion-chopped",
+      "name": "Dehydrated Red Onion Chopped",
+      "category": "red-onion",
+      "form": "chopped",
+      "shortDescription": "Evenly cut red onion pieces that stay visible in the finished dish. A good fit for ready meals, noodle cups and dry soup mixes.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 7,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-red-onion-minced",
+      "name": "Dehydrated Red Onion Minced",
+      "category": "red-onion",
+      "form": "minced",
+      "shortDescription": "Small, uniform red onion pieces that blend into sauces, dips and fillings while still adding body.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 8,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-red-onion-granules",
+      "name": "Dehydrated Red Onion Granules",
+      "category": "red-onion",
+      "form": "granules",
+      "shortDescription": "Free-flowing red onion granules that dissolve quickly. Easy to dose in spice blends, marinades and snack seasoning.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 9,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-red-onion-powder",
+      "name": "Dehydrated Red Onion Powder",
+      "category": "red-onion",
+      "form": "powder",
+      "shortDescription": "Finely ground red onion that mixes evenly into dry blends, batters and instant foods for steady flavour.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "purity",
+          "label": "Purity",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 10,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-pink-onion-kibbled",
+      "name": "Dehydrated Pink Onion Kibbled",
+      "category": "pink-onion",
+      "form": "kibbled",
+      "shortDescription": "Coarse, irregular pink onion pieces with a hearty bite. Rehydrates well in soups, stews and slow-cooked gravies.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 11,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-pink-onion-chopped",
+      "name": "Dehydrated Pink Onion Chopped",
+      "category": "pink-onion",
+      "form": "chopped",
+      "shortDescription": "Evenly cut pink onion pieces that stay visible in the finished dish. A good fit for ready meals, noodle cups and dry soup mixes.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 12,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-pink-onion-minced",
+      "name": "Dehydrated Pink Onion Minced",
+      "category": "pink-onion",
+      "form": "minced",
+      "shortDescription": "Small, uniform pink onion pieces that blend into sauces, dips and fillings while still adding body.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 13,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-pink-onion-granules",
+      "name": "Dehydrated Pink Onion Granules",
+      "category": "pink-onion",
+      "form": "granules",
+      "shortDescription": "Free-flowing pink onion granules that dissolve quickly. Easy to dose in spice blends, marinades and snack seasoning.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 14,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-pink-onion-powder",
+      "name": "Dehydrated Pink Onion Powder",
+      "category": "pink-onion",
+      "form": "powder",
+      "shortDescription": "Finely ground pink onion that mixes evenly into dry blends, batters and instant foods for steady flavour.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "purity",
+          "label": "Purity",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 15,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "toasted-onion-kibbled",
+      "name": "Toasted Onion Kibbled",
+      "category": "toasted-onion",
+      "form": "kibbled",
+      "shortDescription": "Large golden-brown toasted onion pieces with a roasted, nutty aroma. Adds depth to gravies, stocks and meat-style seasonings.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 16,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "toasted-onion-chopped",
+      "name": "Toasted Onion Chopped",
+      "category": "toasted-onion",
+      "form": "chopped",
+      "shortDescription": "Toasted onion cut into even pieces with a rich, caramelised taste. Suited to ready meals, soup bases and savoury snacks.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 17,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "toasted-onion-minced",
+      "name": "Toasted Onion Minced",
+      "category": "toasted-onion",
+      "form": "minced",
+      "shortDescription": "Fine toasted onion pieces that melt into sauces, pastes and fillings with a mellow roasted sweetness.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 18,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "toasted-onion-granules",
+      "name": "Toasted Onion Granules",
+      "category": "toasted-onion",
+      "form": "granules",
+      "shortDescription": "Free-flowing toasted onion granules for rubs, seasoning blends and instant mixes where a cooked-onion note is wanted.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 19,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "toasted-onion-powder",
+      "name": "Toasted Onion Powder",
+      "category": "toasted-onion",
+      "form": "powder",
+      "shortDescription": "Smooth toasted onion powder with a deep brown colour and a savoury, slightly sweet finish for dry mixes and coatings.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "purity",
+          "label": "Purity",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 20,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "crispy-fried-onion-flakes",
+      "name": "Crispy Fried Onion Flakes",
+      "category": "fried-onion",
+      "form": "flakes",
+      "shortDescription": "Light, crunchy golden onion flakes that stay crisp on top of rice, salads, burgers and snack mixes.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "oil_content",
+          "label": "Oil content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "gluten_free",
+          "label": "Gluten free",
+          "group": "Quality",
+          "unit": "",
+          "hint": "yes / no",
+          "value": ""
+        },
+        {
+          "key": "allergen_note",
+          "label": "Allergen note",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 21,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-fried-onion",
+      "name": "Dehydrated Fried Onion",
+      "category": "fried-onion",
+      "form": "dehydrated-fried",
+      "shortDescription": "Fried onion with the moisture taken out for a longer shelf life. Sprinkle straight onto dishes or fold into dry mixes.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "oil_content",
+          "label": "Oil content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "gluten_free",
+          "label": "Gluten free",
+          "group": "Quality",
+          "unit": "",
+          "hint": "yes / no",
+          "value": ""
+        },
+        {
+          "key": "allergen_note",
+          "label": "Allergen note",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 22,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "gluten-free-fried-onion",
+      "name": "Gluten Free Fried Onion",
+      "category": "fried-onion",
+      "form": "gluten-free",
+      "shortDescription": "Fried onion made without wheat-based coating, for buyers who serve gluten-free menus. Crisp, savoury and ready to use.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "oil_content",
+          "label": "Oil content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "gluten_free",
+          "label": "Gluten free",
+          "group": "Quality",
+          "unit": "",
+          "hint": "yes / no",
+          "value": ""
+        },
+        {
+          "key": "allergen_note",
+          "label": "Allergen note",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 23,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-garlic-flakes",
+      "name": "Dehydrated Garlic Flakes",
+      "category": "dehydrated-garlic",
+      "form": "flakes",
+      "shortDescription": "Thin, pale garlic flakes with a sharp, lingering aroma. Used in pickles, chutneys, spice mixes and instant noodle seasoning.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 24,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-garlic-chopped",
+      "name": "Dehydrated Garlic Chopped",
+      "category": "dehydrated-garlic",
+      "form": "chopped",
+      "shortDescription": "Garlic cut into small even pieces that rehydrate quickly. Fits sauces, marinades and ready-to-cook mixes.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 25,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-garlic-minced",
+      "name": "Dehydrated Garlic Minced",
+      "category": "dehydrated-garlic",
+      "form": "minced",
+      "shortDescription": "Fine garlic pieces that spread flavour through pastes, dips and dressings with little effort.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 26,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-garlic-granules",
+      "name": "Dehydrated Garlic Granules",
+      "category": "dehydrated-garlic",
+      "form": "granules",
+      "shortDescription": "Free-flowing garlic granules for rubs, bread seasoning and snack coatings, easy to measure and mix.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "group": "Product",
+          "unit": "mm",
+          "hint": "particle size range",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 27,
+      "featured": false,
+      "visible": true,
+      "images": []
+    },
+    {
+      "slug": "dehydrated-garlic-powder",
+      "name": "Dehydrated Garlic Powder",
+      "category": "dehydrated-garlic",
+      "form": "powder",
+      "shortDescription": "Fine garlic powder with a strong, clean aroma that blends smoothly into dry spice mixes, soups and batters.",
+      "specs": [
+        {
+          "key": "form",
+          "label": "Form",
+          "group": "Product",
+          "unit": "",
+          "hint": "e.g. kibbled, minced, powder",
+          "value": ""
+        },
+        {
+          "key": "mesh_size",
+          "label": "Mesh size",
+          "group": "Product",
+          "unit": "mesh",
+          "hint": "mesh range",
+          "value": ""
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "group": "Product",
+          "unit": "",
+          "hint": "grade or quality available",
+          "value": ""
+        },
+        {
+          "key": "cultivation_type",
+          "label": "Cultivation type",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "origin",
+          "label": "Country of origin",
+          "group": "Product",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moisture",
+          "label": "Moisture content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "maximum",
+          "value": ""
+        },
+        {
+          "key": "shelf_life",
+          "label": "Shelf life",
+          "group": "Quality",
+          "unit": "months",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "storage",
+          "label": "Storage",
+          "group": "Quality",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "packaging_type",
+          "label": "Packaging type",
+          "group": "Packing",
+          "unit": "",
+          "hint": "inner bag and outer carton",
+          "value": ""
+        },
+        {
+          "key": "pack_sizes",
+          "label": "Pack sizes",
+          "group": "Packing",
+          "unit": "kg",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "moq",
+          "label": "Minimum order quantity",
+          "group": "Trade",
+          "unit": "",
+          "hint": "e.g. kg or containers",
+          "value": ""
+        },
+        {
+          "key": "hs_code",
+          "label": "HS code",
+          "group": "Trade",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "application",
+          "label": "Application",
+          "group": "Use",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "purity",
+          "label": "Purity",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ash",
+          "label": "Ash content",
+          "group": "Quality",
+          "unit": "%",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "tpc",
+          "label": "Total plate count",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "yeast_mold",
+          "label": "Yeast and mould",
+          "group": "Microbiology",
+          "unit": "cfu/g",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "ecoli",
+          "label": "E. coli",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        },
+        {
+          "key": "salmonella",
+          "label": "Salmonella",
+          "group": "Microbiology",
+          "unit": "",
+          "hint": "",
+          "value": ""
+        }
+      ],
+      "sortOrder": 28,
+      "featured": false,
+      "visible": true,
+      "images": []
+    }
+  ]
+}
