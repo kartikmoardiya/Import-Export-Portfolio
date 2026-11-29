@@ -4,7 +4,7 @@ import { Sidebar } from "@/components/admin/Sidebar";
 import { AdminUser } from "@/components/admin/AdminUser";
 
 export const metadata: Metadata = {
-  title: "Admin | Kruvix Exim",
+  title: "Admin | Jay Dwarkesh",
   robots: { index: false, follow: false },
 };
 
@@ -13,7 +13,7 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
     <div className="flex min-h-screen bg-stone-50">
       <aside className="flex w-56 shrink-0 flex-col justify-between bg-stone-900 p-4">
         <div>
-          <p className="mb-6 px-3 text-lg font-semibold text-white">Kruvix Admin</p>
+          <p className="mb-6 px-3 text-lg font-semibold text-white">Jay Dwarkesh Admin</p>
           <Sidebar />
         </div>
         <Suspense fallback={null}>

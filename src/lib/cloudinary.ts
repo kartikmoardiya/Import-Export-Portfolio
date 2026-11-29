@@ -4,7 +4,7 @@ import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
 // Server-only: the "server-only" import makes the build fail if this file is
 // ever imported into a client component, so the API secret cannot leak.
 
-export const CLOUDINARY_FOLDER = "kruvix-exim";
+export const CLOUDINARY_FOLDER = "jay-dwarkesh";
 
 export type UploadedImage = {
   url: string;

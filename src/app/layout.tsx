@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kruvix Exim | Dehydrated Onion & Garlic Exporter, Surat, India",
-  description: "Kruvix Exim exports dehydrated onion and garlic products from Surat, India.",
+  title: "Jay Dwarkesh | Dehydrated Onion & Garlic Exporter, Surat, India",
+  description: "Jay Dwarkesh exports dehydrated onion and garlic products from Surat, India.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

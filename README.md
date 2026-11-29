@@ -1,6 +1,6 @@
-# Kruvix Exim website
+# Jay Dwarkesh website
 
-Website and admin panel for Kruvix Exim, an exporter of dehydrated onion and garlic from Surat, India.
+Website and admin panel for Jay Dwarkesh, an exporter of dehydrated onion and garlic from Surat, India.
 The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
 **Stack:** Next.js 16 (App Router, TypeScript, `src/`), Tailwind CSS 4, MongoDB Atlas + Mongoose,
@@ -17,7 +17,7 @@ Auth.js v5 (Credentials + bcrypt), Cloudinary, Framer Motion. Package manager: n
    `0.0.0.0/0` (Vercel has no fixed IPs), and rely on the strong database password.
 4. **Database** → *Connect* → *Drivers*: copy the connection string. Replace `<password>` and add a
    database name before the `?`, for example:
-   `mongodb+srv://kruvix:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/kruvix?retryWrites=true&w=majority`
+   `mongodb+srv://jaydwarkesh:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/jay-dwarkesh?retryWrites=true&w=majority`
 
 ### Cloudinary (images)
 

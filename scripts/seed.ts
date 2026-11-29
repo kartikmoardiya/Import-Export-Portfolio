@@ -9,17 +9,18 @@ import { dbConnect } from "@/lib/db";
 import { slugify } from "@/lib/slug";
 import { Category, Product, SiteSettings, SITE_SETTINGS_KEY } from "@/models";
 
-// TODO: replace with the real contact details from docs/PLAN.md.
-// The full plan was not in the repo when this script was written. These values
-// are only written when the settings document is first created, so edits made
-// later (e.g. in the admin Settings page) are never overwritten by a re-seed.
+// Placeholder contact details. Real values go in docs/company-details.md and,
+// after the first seed, in the admin Settings page. Values starting with
+// "TODO-REPLACE" must never be shown on the public site.
+// These are only written when the settings document is first created, so edits
+// made later in the admin panel are never overwritten by a re-seed.
 const SITE_SETTINGS = {
-  phone: "+91 00000 00000",
-  whatsapp: "+91 00000 00000",
-  email: "info@example.com",
-  address: "Surat, Gujarat, India",
-  gstNo: "TO-BE-ADDED",
-  iecNo: "TO-BE-ADDED",
+  phone: "TODO-REPLACE",
+  whatsapp: "TODO-REPLACE",
+  email: "TODO-REPLACE",
+  address: "TODO-REPLACE, Surat, Gujarat, India",
+  gstNo: "TODO-REPLACE",
+  iecNo: "TODO-REPLACE",
   extra: {},
 };
 
