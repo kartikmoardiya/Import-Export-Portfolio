@@ -1,0 +1,106 @@
+# Kruvix Exim website
+
+Website and admin panel for Kruvix Exim, an exporter of dehydrated onion and garlic from Surat, India.
+The full plan is in [docs/PLAN.md](docs/PLAN.md).
+
+**Stack:** Next.js 16 (App Router, TypeScript, `src/`), Tailwind CSS 4, MongoDB Atlas + Mongoose,
+Auth.js v5 (Credentials + bcrypt), Cloudinary, Framer Motion. Package manager: npm. Hosting: Vercel.
+
+## 1. Create the free accounts
+
+### MongoDB Atlas (database)
+
+1. Sign up at <https://www.mongodb.com/cloud/atlas/register> and create a **free M0 cluster**.
+2. **Database Access** → *Add New Database User*: choose a username and a strong password
+   (role: *Read and write to any database*).
+3. **Network Access** → *Add IP Address*: add your current IP for local work. For Vercel, add
+   `0.0.0.0/0` (Vercel has no fixed IPs), and rely on the strong database password.
+4. **Database** → *Connect* → *Drivers*: copy the connection string. Replace `<password>` and add a
+   database name before the `?`, for example:
+   `mongodb+srv://kruvix:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/kruvix?retryWrites=true&w=majority`
+
+### Cloudinary (images)
+
+1. Sign up at <https://cloudinary.com/users/register_free> (free plan).
+2. Open **Dashboard** (or *Settings → API Keys*) and copy the **Cloud name**, **API Key** and **API Secret**.
+
+## 2. Fill in `.env.local`
+
+```bash
+cp .env.local.example .env.local      # Windows PowerShell: Copy-Item .env.local.example .env.local
+```
+
+Open `.env.local` and fill in:
+
+| Variable | Value |
+| --- | --- |
+| `MONGODB_URI` | Atlas connection string from step 1 |
+| `AUTH_SECRET` | Run `npx auth secret` (or `openssl rand -base64 32`) and paste the value |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret (used on the server only) |
+
+`.env.local` is ignored by git. Never commit it.
+
+## 3. Install, seed, create an admin, run
+
+```bash
+npm install
+npm run seed
+npm run create-admin -- you@example.com "a-strong-password-of-10+-chars" "Your Name"
+npm run dev
+```
+
+- `npm run seed` creates the category **Dehydrated Onion & Garlic** with 6 sub-categories (White Onion,
+  Red Onion, Pink Onion, Toasted Onion, Fried Onion, Garlic), 2 sample White Onion products and the
+  site settings. It is safe to run again: records are upserted by slug. Site settings are only written
+  the first time, so later edits are never overwritten. **Before the first seed, put the real contact
+  details in `SITE_SETTINGS` at the top of [scripts/seed.ts](scripts/seed.ts).**
+- `npm run create-admin -- <email> <password> [name]` creates the admin, or resets the password of an
+  existing one. There is no sign-up page.
+- `npm run dev` starts the site on <http://localhost:3000>. The home page lists the seeded categories.
+  The admin panel is at <http://localhost:3000/admin> (login at `/admin/login`).
+
+Other commands: `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`.
+
+## How admin security works
+
+- `src/proxy.ts` (Next.js 16's name for `middleware.ts`) redirects every `/admin/*` request without a
+  session to `/admin/login`, and answers `/api/admin/*` with `401`.
+- Every admin page and server action also calls `requireAdmin()`, and every admin API route calls
+  `requireAdminApi()` (both in `src/lib/auth-guard.ts`). Do not rely on the proxy alone.
+- Failed logins are rate limited: after 5 failures in 15 minutes for the same email or IP, login is
+  blocked for that window. Each failure also waits 1 second. Counters are stored in MongoDB
+  (`loginattempts` collection, auto-expiring), so the limit holds across Vercel serverless instances.
+- The Cloudinary API secret is only used in `src/lib/cloudinary.ts`, which is marked `server-only`.
+
+## Project layout
+
+```
+scripts/            seed.ts, create-admin.ts (run with tsx)
+src/auth.ts         Auth.js setup (Credentials provider)
+src/auth.config.ts  shared auth config used by the proxy
+src/proxy.ts        route protection for /admin and /api/admin
+src/app/            pages and API routes (admin panel under app/admin)
+src/components/     small UI components
+src/lib/            db connection, validation (zod), cloudinary, queries, actions
+src/models/         Mongoose models
+```
+
+## Git workflow
+
+- **`main`**: tested, releasable code only. Never commit to `main` directly.
+- **`development`**: integration branch, created from `main`.
+- **`feature/<name>`**: one branch per feature, created from `development`.
+
+```bash
+git switch development
+git pull
+git switch -c feature/<name>          # start a feature
+# ...work, then commit
+git push -u origin feature/<name>
+```
+
+When a feature is done: run `npm run lint` and `npm run build`, merge the feature branch into
+`development` (pull request on GitHub), and test there. When `development` is tested and stable,
+merge `development` into `main`.
