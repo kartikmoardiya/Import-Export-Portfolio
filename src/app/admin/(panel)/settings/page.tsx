@@ -1,5 +1,16 @@
-import { PlaceholderPage } from "@/components/admin/PlaceholderPage";
+import { PageHeader } from "@/components/admin/ui";
+import { SettingsForm } from "@/components/admin/SettingsForm";
+import { getSettingsValues } from "@/lib/catalog";
+import { requireAdmin } from "@/lib/auth-guard";
 
-export default function AdminSettingsPage() {
-  return <PlaceholderPage title="Settings" note="Site settings editing is coming in a later step." />;
+export default async function AdminSettingsPage() {
+  await requireAdmin();
+  const values = await getSettingsValues();
+
+  return (
+    <div>
+      <PageHeader title="Settings" />
+      <SettingsForm initial={values} />
+    </div>
+  );
 }

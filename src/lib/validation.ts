@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { isPlaceholder } from "@/lib/placeholder";
+import { ALL_SETTINGS_FIELDS, type SettingsField } from "@/lib/settings-fields";
 
 // Shared input schemas. Used by server actions, API routes and scripts, and
 // safe to import in client components for form validation.
@@ -28,7 +30,7 @@ const formBoolean = (defaultValue: boolean) =>
   );
 
 export const imageInputSchema = z.object({
-  url: z.url(),
+  url: z.url().refine((u) => u.startsWith("https://res.cloudinary.com/"), "Image must be hosted on Cloudinary"),
   publicId: z.string().trim().min(1),
 });
 
@@ -78,15 +80,28 @@ export const enquiryInputSchema = z.object({
 });
 export type EnquiryInput = z.infer<typeof enquiryInputSchema>;
 
-export const siteSettingsInputSchema = z.object({
-  phone: optionalText(40),
-  whatsapp: optionalText(40),
-  email: z.email().trim().toLowerCase().optional().or(z.literal("")),
-  address: optionalText(500),
-  gstNo: optionalText(20),
-  iecNo: optionalText(20),
-  extra: z.record(z.string(), z.unknown()).optional(),
-});
+/** One settings field: trimmed text; email/url fields must be valid unless empty or a TODO-REPLACE placeholder. */
+function settingsFieldSchema(field: SettingsField) {
+  const max = field.kind === "textarea" ? 1000 : 300;
+  const message =
+    field.kind === "email" ? "Enter a valid email address" : "Enter a full link starting with http:// or https://";
+  return z
+    .string()
+    .trim()
+    .max(max)
+    .refine((v) => {
+      if (v === "" || isPlaceholder(v)) return true;
+      if (field.kind === "email") return z.email().safeParse(v).success;
+      if (field.kind === "url") return /^https?:\/\/\S+$/i.test(v);
+      return true;
+    }, message)
+    .default("");
+}
+
+/** Every settings field as a flat key -> string map (see settings-fields.ts). */
+export const siteSettingsInputSchema = z.object(
+  Object.fromEntries(ALL_SETTINGS_FIELDS.map((f) => [f.key, settingsFieldSchema(f)])),
+);
 export type SiteSettingsInput = z.infer<typeof siteSettingsInputSchema>;
 
 export const loginSchema = z.object({

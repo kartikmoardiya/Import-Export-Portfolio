@@ -1,5 +1,6 @@
 import "server-only";
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
+import { ALLOWED_IMAGE_FORMATS } from "@/lib/image-rules";
 
 // Server-only: the "server-only" import makes the build fail if this file is
 // ever imported into a client component, so the API secret cannot leak.
@@ -64,11 +65,31 @@ export async function uploadImage(
   return toUploadedImage(result);
 }
 
-/** Delete an image by its public id. Returns true if Cloudinary removed it. */
+/** Delete an image by its public id. Returns true if it is gone ("not found" counts: it is already gone). */
 export async function deleteImage(publicId: string): Promise<boolean> {
   const client = getClient();
   const result = await client.uploader.destroy(publicId, { resource_type: "image", invalidate: true });
-  return result.result === "ok";
+  return result.result === "ok" || result.result === "not found";
+}
+
+/**
+ * Delete several images. Never throws: returns the ids Cloudinary did not
+ * confirm, so callers can log them without failing the save/delete they belong to.
+ */
+export async function deleteImages(publicIds: string[]): Promise<string[]> {
+  const failed: string[] = [];
+  await Promise.all(
+    [...new Set(publicIds)].map(async (id) => {
+      try {
+        const ok = await deleteImage(id);
+        if (!ok) failed.push(id);
+      } catch (error) {
+        console.error("Cloudinary delete failed", id, error);
+        failed.push(id);
+      }
+    }),
+  );
+  return failed;
 }
 
 /**
@@ -80,14 +101,17 @@ export function createUploadSignature(options: { folder?: string } = {}) {
   const client = getClient();
   const timestamp = Math.round(Date.now() / 1000);
   const folder = options.folder ? `${CLOUDINARY_FOLDER}/${options.folder}` : CLOUDINARY_FOLDER;
+  // Signed, so Cloudinary itself rejects any other format even if the browser check is bypassed.
+  const allowedFormats = ALLOWED_IMAGE_FORMATS.join(",");
   const signature = client.utils.api_sign_request(
-    { timestamp, folder },
+    { timestamp, folder, allowed_formats: allowedFormats },
     process.env.CLOUDINARY_API_SECRET as string,
   );
   return {
     signature,
     timestamp,
     folder,
+    allowedFormats,
     apiKey: process.env.CLOUDINARY_API_KEY as string,
     cloudName: process.env.CLOUDINARY_CLOUD_NAME as string,
   };

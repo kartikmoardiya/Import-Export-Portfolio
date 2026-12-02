@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "seed": "tsx scripts/seed.ts",
+    "test:catalog": "tsx --conditions=react-server scripts/test-catalog.ts",
     "create-admin": "tsx scripts/create-admin.ts"
   },
   "dependencies": {

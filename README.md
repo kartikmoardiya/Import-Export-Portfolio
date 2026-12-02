@@ -74,6 +74,16 @@ Other commands: `npm run build`, `npm run start`, `npm run lint`, `npm run typec
   (`loginattempts` collection, auto-expiring), so the limit holds across Vercel serverless instances.
 - The Cloudinary API secret is only used in `src/lib/cloudinary.ts`, which is marked `server-only`.
 
+## Admin: catalog and settings
+
+- `/admin/categories`: add, edit, reorder (up/down), show/hide, delete. Delete is blocked while a category has products or sub-categories.
+- `/admin/products`: add, edit, duplicate (as an inactive `-copy` draft), delete; search, category and active filters, 20 per page.
+- `/admin/settings`: every site setting. A value starting with `TODO-REPLACE` shows a warning badge in admin and is hidden on the public site (use `getPublicSiteSettings()` in `src/lib/queries.ts`).
+- Images go from the browser straight to Cloudinary (`jay-dwarkesh/categories` or `jay-dwarkesh/products`, JPG/PNG/WebP, max 5 MB) using the signed route. Removing an image or deleting its product/category deletes it from Cloudinary too.
+- **The Cloudinary API key must be allowed to upload (`create`) and delete.** Check *Settings > API Keys* if uploads fail with "missing permissions".
+- `npm run test:catalog` runs an integration test against the database and Cloudinary in `.env.local`. It creates `zz-test-*` records and images and removes them again.
+- Server logic is in `src/lib/catalog.ts` (no auth, reusable by scripts); server actions with the session check are in `src/lib/actions/catalog.ts`; which public pages get revalidated is in `src/lib/revalidate.ts`.
+
 ## Project layout
 
 ```
