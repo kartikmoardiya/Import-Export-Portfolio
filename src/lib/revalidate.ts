@@ -1,11 +1,15 @@
 import "server-only";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CATALOG_TAG, SETTINGS_TAG } from "@/lib/queries";
 
 // One place that knows which public pages show catalog / settings data.
-// The public pages are built in a later step; when their routes are final,
-// adjust the patterns here (revalidating a path that does not exist is harmless).
+// The public queries (src/lib/queries.ts) are cached with `use cache` and
+// tagged; updateTag expires those entries so the next visit sees the change
+// at once. revalidatePath is kept as well so the pages themselves are rebuilt.
+// Both only work inside Server Actions, which is where these helpers are called.
 
 export function revalidateCatalogPages(opts: { categorySlugs?: (string | null | undefined)[]; productSlugs?: (string | null | undefined)[] } = {}) {
+  updateTag(CATALOG_TAG);
   revalidatePath("/");
   revalidatePath("/products");
   revalidatePath("/products/[category]", "page");
@@ -23,5 +27,6 @@ export function revalidateAdminCatalog() {
 
 /** Contact details, banner and social links appear on every public page. */
 export function revalidateSettingsPages() {
+  updateTag(SETTINGS_TAG);
   revalidatePath("/", "layout");
 }
