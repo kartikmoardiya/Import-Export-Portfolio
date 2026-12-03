@@ -4,6 +4,10 @@ import { PageHeader, btnPrimary } from "@/components/admin/ui";
 import { listCategoryRows } from "@/lib/catalog";
 import { requireAdmin } from "@/lib/auth-guard";
 
+// Admin pages read the login session on every request, so they cannot be
+// prerendered for instant navigation. Opt out of that check (Next 16 Cache Components).
+export const instant = false;
+
 export default async function AdminCategoriesPage() {
   await requireAdmin();
   const rows = await listCategoryRows();

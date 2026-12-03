@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BrandMark } from "./BrandMark";
+import { QuoteButton } from "./enquiry/EnquiryButtons";
 import { EASE } from "./Reveal";
 
 export type NavGroup = { name: string; slug: string; children: { name: string; slug: string }[] };
@@ -90,12 +91,9 @@ export function Header({ groups }: { groups: NavGroup[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/contact"
-            className="hidden rounded-full bg-saffron px-5 py-2.5 text-[0.95rem] font-bold text-ink transition-colors hover:bg-[#f2b134] sm:inline-flex"
-          >
+          <QuoteButton className="hidden rounded-full bg-saffron px-5 py-2.5 text-[0.95rem] font-bold text-ink transition-colors hover:bg-[#f2b134] sm:inline-flex">
             Get a quote
-          </Link>
+          </QuoteButton>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full text-plum hover:bg-skin lg:hidden"
@@ -152,9 +150,11 @@ export function Header({ groups }: { groups: NavGroup[] }) {
               </li>
             ))}
           </ul>
-          <Link href="/contact" className="mt-4 flex h-12 items-center justify-center rounded-full bg-saffron font-bold text-ink">
-            Get a quote
-          </Link>
+          <div onClick={() => setOpenAt(null)}>
+            <QuoteButton className="mt-4 flex h-12 w-full items-center justify-center rounded-full bg-saffron font-bold text-ink">
+              Get a quote
+            </QuoteButton>
+          </div>
         </m.nav>
       )}
     </header>

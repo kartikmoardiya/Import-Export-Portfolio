@@ -3,6 +3,7 @@ import { Types } from "mongoose";
 import { dbConnect } from "@/lib/db";
 import { deleteImages } from "@/lib/cloudinary";
 import { isManagedPublicId } from "@/lib/image-rules";
+import type { Moq } from "@/lib/product-fields";
 import { slugify } from "@/lib/slug";
 import { Category, Product, SiteSettings, SITE_SETTINGS_KEY } from "@/models";
 import { EXTRA_KEYS, TOP_LEVEL_KEYS, type SettingsValues } from "@/lib/settings-fields";
@@ -324,6 +325,9 @@ type ProdLean = {
   isActive: boolean;
   seoTitle?: string;
   seoDescription?: string;
+  moq?: Moq | null;
+  packSizes?: string[];
+  packagingType?: string;
   updatedAt: Date;
 };
 
@@ -388,6 +392,9 @@ export async function getProductForm(id: string): Promise<ProductFormData | null
     isActive: p.isActive,
     seoTitle: p.seoTitle ?? "",
     seoDescription: p.seoDescription ?? "",
+    moq: p.moq ? { value: p.moq.value, unit: p.moq.unit } : null,
+    packSizes: [...(p.packSizes ?? [])],
+    packagingType: p.packagingType ?? "",
   };
 }
 
@@ -421,6 +428,9 @@ export async function saveProduct(
     isActive: input.isActive,
     seoTitle: input.seoTitle ?? "",
     seoDescription: input.seoDescription ?? "",
+    moq: input.moq ?? null,
+    packSizes: input.packSizes,
+    packagingType: input.packagingType ?? "",
   };
 
   try {
@@ -482,6 +492,9 @@ export async function duplicateProduct(id: string): Promise<{ id: string; slug: 
     isActive: false,
     seoTitle: p.seoTitle ?? "",
     seoDescription: p.seoDescription ?? "",
+    ...(p.moq && { moq: { value: p.moq.value, unit: p.moq.unit } }),
+    packSizes: [...(p.packSizes ?? [])],
+    packagingType: p.packagingType ?? "",
   });
   return { id: sid(created._id), slug };
 }
