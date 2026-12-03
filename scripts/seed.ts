@@ -75,6 +75,81 @@ const WHITE_ONION_PRODUCTS = [
   },
 ];
 
+
+// More sample products (placeholder data) so every range has something to show.
+const OTHER_PRODUCTS: { category: string; name: string; shortDescription: string; specs: { label: string; value: string }[]; isFeatured?: boolean }[] = [
+  {
+    category: "White Onion",
+    name: "Dehydrated White Onion Minced",
+    shortDescription: "Minced white onion, 1–3 mm, for soups and seasonings.",
+    specs: [
+      { label: "Size", value: "1–3 mm" },
+      { label: "Moisture", value: "Max 6%" },
+      { label: "Packing", value: "25 kg poly-lined cartons" },
+      { label: "Shelf life", value: "24 months" },
+    ],
+    isFeatured: true,
+  },
+  {
+    category: "Red Onion",
+    name: "Dehydrated Red Onion Chopped",
+    shortDescription: "Chopped red onion, 3–5 mm, deep red colour.",
+    specs: [
+      { label: "Size", value: "3–5 mm" },
+      { label: "Colour", value: "Natural red to purple" },
+      { label: "Moisture", value: "Max 6%" },
+      { label: "Shelf life", value: "24 months" },
+    ],
+    isFeatured: true,
+  },
+  {
+    category: "Pink Onion",
+    name: "Dehydrated Pink Onion Granules",
+    shortDescription: "Pink onion granules, 0.5–1 mm.",
+    specs: [
+      { label: "Size", value: "0.5–1 mm" },
+      { label: "Colour", value: "Pink to light red" },
+      { label: "Moisture", value: "Max 6%" },
+      { label: "Shelf life", value: "24 months" },
+    ],
+  },
+  {
+    category: "Toasted Onion",
+    name: "Toasted Onion Minced",
+    shortDescription: "Lightly toasted onion with a deep roasted aroma.",
+    specs: [
+      { label: "Size", value: "1–3 mm" },
+      { label: "Colour", value: "Golden brown" },
+      { label: "Moisture", value: "Max 5%" },
+      { label: "Shelf life", value: "18 months" },
+    ],
+    isFeatured: true,
+  },
+  {
+    category: "Fried Onion",
+    name: "Crispy Fried Onion Flakes",
+    shortDescription: "Crispy fried onion flakes for toppings and biryani.",
+    specs: [
+      { label: "Size", value: "3–6 mm" },
+      { label: "Colour", value: "Golden" },
+      { label: "Moisture", value: "Max 4%" },
+      { label: "Shelf life", value: "12 months" },
+    ],
+  },
+  {
+    category: "Garlic",
+    name: "Dehydrated Garlic Powder",
+    shortDescription: "Fine dehydrated garlic powder, 100 mesh.",
+    specs: [
+      { label: "Mesh size", value: "100 mesh" },
+      { label: "Colour", value: "Creamy white" },
+      { label: "Moisture", value: "Max 6%" },
+      { label: "Shelf life", value: "24 months" },
+    ],
+    isFeatured: true,
+  },
+];
+
 const upsertOptions = {
   upsert: true,
   returnDocument: "after",
@@ -111,6 +186,25 @@ async function main() {
     const doc = await Product.findOneAndUpdate(
       { slug: slugify(product.name) },
       { $set: { ...product, category: whiteOnionId, isActive: true } },
+      upsertOptions,
+    );
+    console.log(`Product: ${doc.name}`);
+  }
+
+  for (const [i, product] of OTHER_PRODUCTS.entries()) {
+    const { category, ...rest } = product;
+    const doc = await Product.findOneAndUpdate(
+      { slug: slugify(product.name) },
+      {
+        $set: {
+          ...rest,
+          description: "Sample product. Replace this text from the admin panel.",
+          category: subs.get(category)!,
+          sortOrder: 10 + i,
+          isFeatured: Boolean(product.isFeatured),
+          isActive: true,
+        },
+      },
       upsertOptions,
     );
     console.log(`Product: ${doc.name}`);
