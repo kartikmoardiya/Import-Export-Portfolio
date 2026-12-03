@@ -4,6 +4,10 @@ import { countUnsentEmails } from "@/lib/enquiries";
 import { getDashboardCounts } from "@/lib/queries";
 import { StatCard } from "@/components/admin/StatCard";
 
+// Admin pages read the login session on every request, so they cannot be
+// prerendered for instant navigation. Opt out of that check (Next 16 Cache Components).
+export const instant = false;
+
 export default async function AdminDashboardPage() {
   await requireAdmin();
   const [counts, unsent] = await Promise.all([getDashboardCounts(), countUnsentEmails()]);

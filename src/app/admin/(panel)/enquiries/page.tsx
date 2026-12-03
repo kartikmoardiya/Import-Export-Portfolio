@@ -6,6 +6,10 @@ import { listEnquiries, listEnquiryProducts } from "@/lib/enquiries";
 import { enquiryQueryString, readEnquiryFilters } from "@/lib/enquiry-params";
 import { formatQuantity } from "@/lib/product-fields";
 
+// Admin pages read the login session on every request, so they cannot be
+// prerendered for instant navigation. Opt out of that check (Next 16 Cache Components).
+export const instant = false;
+
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
 export default async function AdminEnquiriesPage({ searchParams }: PageProps<"/admin/enquiries">) {

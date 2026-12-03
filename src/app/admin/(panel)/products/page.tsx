@@ -5,6 +5,10 @@ import { Badge, PageHeader, btnPrimary, btnSecondary, inputCls } from "@/compone
 import { listCategoryOptions, listProducts } from "@/lib/catalog";
 import { requireAdmin } from "@/lib/auth-guard";
 
+// Admin pages read the login session on every request, so they cannot be
+// prerendered for instant navigation. Opt out of that check (Next 16 Cache Components).
+export const instant = false;
+
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });

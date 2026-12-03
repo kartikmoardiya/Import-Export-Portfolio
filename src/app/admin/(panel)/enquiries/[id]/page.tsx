@@ -9,6 +9,10 @@ import { PURPOSE_LABELS } from "@/lib/enquiry-text";
 import { formatQuantity } from "@/lib/product-fields";
 import { SITE_NAME, whatsappLink } from "@/lib/site";
 
+// Admin pages read the login session on every request, so they cannot be
+// prerendered for instant navigation. Opt out of that check (Next 16 Cache Components).
+export const instant = false;
+
 const dateFmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 
 export default async function EnquiryDetailPage({ params }: PageProps<"/admin/enquiries/[id]">) {
