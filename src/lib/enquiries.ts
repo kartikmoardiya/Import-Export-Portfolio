@@ -217,6 +217,13 @@ export async function updateEnquiry(id: string, patch: { status?: EnquiryRecord[
   return res.matchedCount === 1;
 }
 
+/** Permanently delete one enquiry. Returns false when it does not exist. */
+export async function deleteEnquiry(id: string): Promise<boolean> {
+  await dbConnect();
+  const res = await Enquiry.deleteOne({ _id: id });
+  return res.deletedCount === 1;
+}
+
 /** Quote every cell, and stop spreadsheet programs from running text as a formula. */
 function csvCell(value: string): string {
   const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;

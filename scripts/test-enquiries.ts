@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import mongoose from "mongoose";
 import { dbConnect } from "@/lib/db";
 import { duplicateProduct, getProductForm, saveCategory, saveProduct } from "@/lib/catalog";
-import { countUnsentEmails, enquiriesCsv, getEnquiry, listEnquiries, submitEnquiry, updateEnquiry } from "@/lib/enquiries";
+import { countUnsentEmails, deleteEnquiry, enquiriesCsv, getEnquiry, listEnquiries, submitEnquiry, updateEnquiry } from "@/lib/enquiries";
 import { sendEnquiryEmail, type EmailResult, type EnquiryEmailData } from "@/lib/enquiry-email";
 import { createFormToken, rateLimitKey } from "@/lib/enquiry-guard";
 import { whatsappText } from "@/lib/enquiry-text";
@@ -222,6 +222,13 @@ async function enquiries(productId: string) {
   assert.ok(lines[1].includes('"20ft container"') && lines[1].includes('"called"'));
   assert.ok(lines[1].includes(`"'=HYPERLINK(""x"") test message"`), "formula must be neutralised and quotes doubled");
   step("CSV export follows the filters and neutralises spreadsheet formulas");
+
+  const before = await count();
+  assert.equal(await deleteEnquiry(data!.id), true);
+  assert.equal(await getEnquiry(data!.id), null);
+  assert.equal(await count(), before - 1);
+  assert.equal(await deleteEnquiry(data!.id), false, "deleting again reports it is gone");
+  step("admin delete removes exactly that enquiry; a second delete reports not found");
 }
 
 async function cleanup() {

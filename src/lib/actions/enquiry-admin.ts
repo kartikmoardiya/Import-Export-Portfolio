@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth-guard";
 import type { ActionResult } from "@/lib/catalog-types";
-import { updateEnquiry } from "@/lib/enquiries";
+import { deleteEnquiry, updateEnquiry } from "@/lib/enquiries";
 import { enquiryNotesSchema, enquiryStatusSchema, objectIdSchema } from "@/lib/validation";
 
 async function save(id: string, patch: Parameters<typeof updateEnquiry>[1], message: string): Promise<ActionResult> {
@@ -33,4 +33,18 @@ export async function saveEnquiryNotesAction(id: string, notes: string): Promise
     return { ok: false, error: parsed.error?.issues[0]?.message ?? "Invalid request." };
   }
   return save(id, { notes: parsed.data }, "Notes saved.");
+}
+
+export async function deleteEnquiryAction(id: string): Promise<ActionResult> {
+  await requireAdmin();
+  if (!objectIdSchema.safeParse(id).success) return { ok: false, error: "Invalid request." };
+  try {
+    if (!(await deleteEnquiry(id))) return { ok: false, error: "This enquiry no longer exists." };
+    revalidatePath("/admin");
+    revalidatePath("/admin/enquiries");
+    return { ok: true, message: "Enquiry deleted." };
+  } catch (error) {
+    console.error("Enquiry delete failed", error);
+    return { ok: false, error: "Something went wrong. Please try again." };
+  }
 }
