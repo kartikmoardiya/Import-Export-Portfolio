@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { href: "/admin/settings", label: "Settings" },
 ] as const;
 
-export function Sidebar() {
+export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
@@ -22,6 +22,7 @@ export function Sidebar() {
           <Link
             key={href}
             href={href}
+            onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={`rounded-md px-3 py-2 text-sm font-medium ${
               active ? "bg-amber-100 text-amber-900" : "text-stone-300 hover:bg-stone-800 hover:text-white"

@@ -1,6 +1,9 @@
 import "server-only";
 import { dbConnect } from "@/lib/db";
 import { Category, Enquiry, Product } from "@/models";
+import { getSettingsValues } from "@/lib/catalog";
+import { publicValue } from "@/lib/placeholder";
+import type { SettingsValues } from "@/lib/settings-fields";
 
 export type CategoryTreeItem = {
   id: string;
@@ -38,4 +41,14 @@ export async function getDashboardCounts() {
     Enquiry.countDocuments({ status: "new" }),
   ]);
   return { categories, products, newEnquiries };
+}
+
+/**
+ * Site settings for the PUBLIC site: every value that is empty or still a
+ * "TODO-REPLACE" placeholder comes back as "", so callers hide or replace it
+ * (e.g. with "Coming soon") and never show a placeholder as real data.
+ */
+export async function getPublicSiteSettings(): Promise<SettingsValues> {
+  const values = await getSettingsValues();
+  return Object.fromEntries(Object.entries(values).map(([k, v]) => [k, publicValue(v)]));
 }
