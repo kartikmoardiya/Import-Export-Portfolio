@@ -4,6 +4,7 @@ import { dbConnect } from "@/lib/db";
 import { Category, Enquiry, Product } from "@/models";
 import { getSettingsValues } from "@/lib/catalog";
 import { publicValue } from "@/lib/placeholder";
+import type { Moq } from "@/lib/product-fields";
 import type { SettingsValues } from "@/lib/settings-fields";
 
 export type CategoryTreeItem = {
@@ -91,6 +92,9 @@ export type PublicProduct = {
   isFeatured: boolean;
   seoTitle: string;
   seoDescription: string;
+  moq: Moq | null;
+  packSizes: string[];
+  packagingType: string;
   updatedAt: string;
 };
 
@@ -106,6 +110,9 @@ type LeanProduct = {
   isFeatured?: boolean;
   seoTitle?: string;
   seoDescription?: string;
+  moq?: Moq | null;
+  packSizes?: string[];
+  packagingType?: string;
   updatedAt?: Date;
 };
 
@@ -156,6 +163,9 @@ function toPublicProduct(p: LeanProduct, cat: PublicCategory | undefined): Publi
     isFeatured: Boolean(p.isFeatured),
     seoTitle: p.seoTitle ?? "",
     seoDescription: p.seoDescription ?? "",
+    moq: p.moq ? { value: p.moq.value, unit: p.moq.unit } : null,
+    packSizes: [...(p.packSizes ?? [])],
+    packagingType: p.packagingType ?? "",
     updatedAt: p.updatedAt ? new Date(p.updatedAt).toISOString() : "",
   };
 }
@@ -195,6 +205,16 @@ export async function getFeaturedProducts(limit = 6): Promise<PublicProduct[]> {
   const seen = new Set(featured.map((p) => p.id));
   const more = await loadProducts({}, cats, limit);
   return [...featured, ...more.filter((p) => !seen.has(p.id))].slice(0, limit);
+}
+
+/** Id and name of every visible product, for the enquiry form's product list. */
+export async function getProductOptions(): Promise<{ id: string; name: string }[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const cats = await loadVisibleCategories();
+  const products = await loadProducts({}, cats);
+  return products.map((p) => ({ id: p.id, name: p.name })).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** Every visible product, grouped by its category (for the /products page). */

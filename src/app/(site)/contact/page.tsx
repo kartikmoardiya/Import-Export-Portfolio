@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnquiryFormPreview } from "@/components/site/EnquiryFormPreview";
+import { InlineEnquiry } from "@/components/site/enquiry/InlineEnquiry";
 import { Reveal } from "@/components/site/Reveal";
 import { PageHeader, Section } from "@/components/site/ui";
 import { getSiteSettings } from "@/lib/queries";
@@ -84,7 +84,7 @@ export default async function ContactPage() {
             </dl>
           </Reveal>
           <Reveal delay={0.1}>
-            <EnquiryFormPreview />
+            <InlineEnquiry />
           </Reveal>
         </div>
       </Section>

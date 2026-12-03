@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { saveProductAction } from "@/lib/actions/catalog";
 import type { CategoryOption, ImageDTO, ProductFormData, SpecDTO } from "@/lib/catalog-types";
+import type { QuantityUnit } from "@/lib/product-fields";
 import { ImageUploader } from "./ImageUploader";
+import { OrderInfoFields } from "./OrderInfoFields";
 import { SlugField } from "./SlugField";
 import { SpecEditor } from "./SpecEditor";
 import { useToast } from "./Toast";
@@ -38,6 +40,10 @@ export function ProductForm({ initial, categories }: { initial: ProductFormData;
   const [isActive, setIsActive] = useState(initial.isActive);
   const [seoTitle, setSeoTitle] = useState(initial.seoTitle);
   const [seoDescription, setSeoDescription] = useState(initial.seoDescription);
+  const [moqValue, setMoqValue] = useState(initial.moq ? String(initial.moq.value) : "");
+  const [moqUnit, setMoqUnit] = useState<QuantityUnit>(initial.moq?.unit ?? "kg");
+  const [packSizes, setPackSizes] = useState<string[]>(initial.packSizes);
+  const [packagingType, setPackagingType] = useState(initial.packagingType);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const slug = useSlug({ kind: "product", id: initial.id, name, initialSlug: initial.slug });
 
@@ -58,6 +64,9 @@ export function ProductForm({ initial, categories }: { initial: ProductFormData;
         isActive,
         seoTitle,
         seoDescription,
+        moq: moqValue.trim() ? { value: moqValue, unit: moqUnit } : null,
+        packSizes,
+        packagingType,
       });
       if (!res.ok) {
         setErrors(res.fieldErrors ?? {});
@@ -106,6 +115,22 @@ export function ProductForm({ initial, categories }: { initial: ProductFormData;
         >
           <textarea id="p-desc" className={`${inputCls} font-mono`} rows={8} maxLength={10000} value={description} onChange={(e) => setDescription(e.target.value)} />
         </Field>
+      </Section>
+
+      <Section title="Order info">
+        <OrderInfoFields
+          moqValue={moqValue}
+          moqUnit={moqUnit}
+          packSizes={packSizes}
+          packagingType={packagingType}
+          specs={specs}
+          errors={errors}
+          onMoqValue={setMoqValue}
+          onMoqUnit={setMoqUnit}
+          onPackSizes={setPackSizes}
+          onPackagingType={setPackagingType}
+          onSpecs={setSpecs}
+        />
       </Section>
 
       <Section title="Specifications">

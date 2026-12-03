@@ -1,5 +1,7 @@
 // Plain, serialisable shapes passed between server and client components (no server-only imports).
 
+import type { Moq } from "@/lib/product-fields";
+
 export type ImageDTO = { url: string; publicId: string };
 export type SpecDTO = { label: string; value: string };
 
@@ -64,6 +66,9 @@ export type ProductFormData = {
   isActive: boolean;
   seoTitle: string;
   seoDescription: string;
+  moq: Moq | null;
+  packSizes: string[];
+  packagingType: string;
 };
 
 /** What every server action returns. Actions never throw for expected problems. */

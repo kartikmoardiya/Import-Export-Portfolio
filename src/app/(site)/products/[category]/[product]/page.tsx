@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/site/Cards";
+import { ProductPageEnquiry, QuoteButton, WhatsAppLink } from "@/components/site/enquiry/EnquiryButtons";
+import { InlineEnquiry } from "@/components/site/enquiry/InlineEnquiry";
 import { Gallery } from "@/components/site/Gallery";
+import { OrderInfo } from "@/components/site/OrderInfo";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { Breadcrumbs, Container, JsonLd, Section, btnOutline, btnPlum } from "@/components/site/ui";
 import { getCatalogSlugs, getProductPage, getSiteSettings } from "@/lib/queries";
 import { productDescription, productMetadata } from "@/lib/seo";
-import { SITE_NAME, siteUrl, whatsappLink } from "@/lib/site";
+import { SITE_NAME, siteUrl, whatsappDigits } from "@/lib/site";
 
 // Unknown URLs wait for the full (cached) render so that a missing product answers with a real 404 status.
 export const ensureStatic = "navigation";
@@ -30,7 +33,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   if (!data) notFound();
   const { product, category, parent, related } = data;
 
-  const wa = whatsappLink(settings.whatsapp, `Hello Jay Dwarkesh, I would like to know the price of: ${product.name}.`);
+  const option = { id: product.id, name: product.name };
   const paragraphs = product.description.split(/\n{2,}/).map((t) => t.trim()).filter(Boolean);
   const url = `${siteUrl()}/products/${category.slug}/${product.slug}`;
 
@@ -75,18 +78,17 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
               {category.name}
             </Link>
             <h1 className="mt-2 text-3xl leading-tight text-plum sm:text-4xl">{product.name}</h1>
-            {product.shortDescription && <p className="mt-4 text-lg text-dusk">{product.shortDescription}</p>}
-            <p className="mt-5 text-sm font-semibold text-ink">Price on request. Tell us the quantity and destination port and we will quote.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/contact" className={btnPlum}>
-                Request price
-              </Link>
-              {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className={btnOutline}>
+            <OrderInfo moq={product.moq} packSizes={product.packSizes} packagingType={product.packagingType} />
+            <div className="mt-5 flex flex-wrap gap-3">
+              <QuoteButton className={btnPlum}>Request price</QuoteButton>
+              {whatsappDigits(settings.whatsapp) && (
+                <WhatsAppLink number={settings.whatsapp} product={option} className={btnOutline}>
                   WhatsApp us
-                </a>
+                </WhatsAppLink>
               )}
             </div>
+            <p className="mt-4 text-sm font-semibold text-ink">Price on request. Tell us the quantity and destination port and we will quote.</p>
+            {product.shortDescription && <p className="mt-4 text-lg text-dusk">{product.shortDescription}</p>}
 
             {product.specs.length > 0 && (
               <div className="mt-8">
@@ -124,6 +126,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </Reveal>
         </Section>
       )}
+
+      <Section id="enquiry" className="!pt-4">
+        <div className="mx-auto max-w-3xl">
+          <InlineEnquiry key={product.id} product={option} title={`Request price: ${product.name}`} />
+        </div>
+      </Section>
+      <ProductPageEnquiry product={option} />
 
       {related.length > 0 && (
         <Section className="bg-skin/50">

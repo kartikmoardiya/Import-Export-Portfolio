@@ -117,4 +117,6 @@ See the "Questions" sheet in `jay-dwarkesh-tracker.xlsx`.
 ## 9. Status
 
 **Done:** plan, tracker, Prompt 01 (setup + admin login, tested on local MongoDB), rename to Jay Dwarkesh, docs added.
-**Next:** test on Atlas, merge into development, then Prompts 02 and 03.
+**Done:** Prompt 03 (admin catalog), Prompt 04 (public pages).
+**Done on `feature/enquiries` (3 Dec, not merged):** Prompt 05: enquiry form, email through Resend, admin enquiry list, CSV export, and the product fields MOQ, pack sizes and packaging.
+**Next:** merge the feature branches into development (it still holds only Prompt 01), set `ENQUIRY_TO_EMAIL`, then Prompt 06.

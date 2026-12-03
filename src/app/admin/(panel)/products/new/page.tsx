@@ -25,6 +25,9 @@ export default async function NewProductPage() {
           isActive: true,
           seoTitle: "",
           seoDescription: "",
+          moq: null,
+          packSizes: [],
+          packagingType: "",
         }}
       />
     </div>
