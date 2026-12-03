@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryControls } from "@/components/admin/EnquiryControls";
+import { EnquiryDeleteButton } from "@/components/admin/EnquiryDeleteButton";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { PageHeader, btnPrimary, btnSecondary, cardCls } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth-guard";
@@ -76,6 +77,10 @@ export default async function EnquiryDetailPage({ params }: PageProps<"/admin/en
       </dl>
 
       <EnquiryControls key={e.id} id={e.id} status={e.status} notes={e.notes} />
+
+      <div className="flex justify-end">
+        <EnquiryDeleteButton id={e.id} name={e.name} />
+      </div>
     </div>
   );
 }
