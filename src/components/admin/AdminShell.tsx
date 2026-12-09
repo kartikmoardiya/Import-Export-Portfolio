@@ -3,10 +3,11 @@
 import { Suspense, useState, type ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { ToastProvider } from "./Toast";
+import { VoiceAssistant } from "./voice/VoiceAssistant";
 
 /**
  * Admin frame. Desktop: fixed sidebar. Phone: top bar with a menu button that
- * opens the sidebar as a slide-over. Also hosts the toast provider.
+ * opens the sidebar as a slide-over. Also hosts the toast provider and the voice assistant.
  */
 export function AdminShell({ sidebarFooter, children }: { sidebarFooter: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -41,8 +42,9 @@ export function AdminShell({ sidebarFooter, children }: { sidebarFooter: ReactNo
           {sidebarFooter}
         </aside>
 
-        <main className="min-w-0 flex-1 p-4 sm:p-6 md:p-8">{children}</main>
+        <main className="min-w-0 flex-1 p-4 pb-24 sm:p-6 sm:pb-24 md:p-8 md:pb-24">{children}</main>
       </div>
+      <VoiceAssistant />
     </ToastProvider>
   );
 }

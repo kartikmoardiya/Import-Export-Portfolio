@@ -11,6 +11,7 @@
     "seed": "tsx scripts/seed.ts",
     "test:catalog": "tsx --conditions=react-server scripts/test-catalog.ts",
     "test:enquiries": "tsx --conditions=react-server scripts/test-enquiries.ts",
+    "test:voice": "tsx --conditions=react-server scripts/test-voice.ts",
     "create-admin": "tsx scripts/create-admin.ts"
   },
   "dependencies": {
