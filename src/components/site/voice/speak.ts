@@ -32,22 +32,37 @@ export function stopSpeaking(): void {
   audio = null;
 }
 
-/** Say a line. Returns how it was spoken, for tests and the screen. */
-export function speak(text: string, lang: VoiceLang, line: LineKey): "voice" | "clip" | "none" {
+export type Spoken = { how: "voice" | "clip" | "none"; done: Promise<void> };
+
+/**
+ * Say a line. `done` resolves when it has finished (or after a safety timeout),
+ * so the microphone can wait and not hear the site's own voice.
+ */
+export function speak(text: string, lang: VoiceLang, line: LineKey): Spoken {
   stopSpeaking();
+  const limit = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
   const voice = voiceFor(lang);
   if (voice) {
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = voice.lang;
     u.rate = 1;
+    const ended = new Promise<void>((r) => {
+      u.onend = () => r();
+      u.onerror = () => r();
+    });
     window.speechSynthesis.speak(u);
-    return "voice";
+    return { how: "voice", done: Promise.race([ended, limit(500 + text.length * 120)]) };
   }
   if (VOICE_CLIPS[lang]?.includes(line)) {
-    audio = new Audio(`/voice/${lang}/${line}.mp3`);
-    audio.play().catch(() => {});
-    return "clip";
+    const a = new Audio(`/voice/${lang}/${line}.mp3`);
+    audio = a;
+    const ended = new Promise<void>((r) => {
+      a.onended = () => r();
+      a.onerror = () => r();
+    });
+    a.play().catch(() => {});
+    return { how: "clip", done: Promise.race([ended, limit(10_000)]) };
   }
-  return "none";
+  return { how: "none", done: Promise.resolve() };
 }

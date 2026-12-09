@@ -14,7 +14,7 @@ import {
   type NavTranscribeResponse,
   type VoiceCatalog,
 } from "@/lib/voice/public";
-import { VOICE_LANG_KEYS, VOICE_LANGS, type VoiceLang } from "@/lib/voice/types";
+import { isStop, VOICE_LANG_KEYS, VOICE_LANGS, type VoiceLang } from "@/lib/voice/types";
 import { useEnquiry } from "../enquiry/EnquiryProvider";
 import { speak, stopSpeaking, warmUpVoices } from "./speak";
 
@@ -54,7 +54,10 @@ const UI: Record<string, Record<VoiceLang, string>> = {
 const CONSENT_KEY = "jd-voice-consent";
 const LANG_KEY = "jd-voice-lang";
 const MUTE_KEY = "jd-voice-muted";
+const LIVE_KEY = "jd-site-voice-live";
 const RECORD_MS = 8000;
+/** Listening switches itself off after this long without a command (privacy). */
+const IDLE_OFF_MS = 3 * 60 * 1000;
 
 type Status = "idle" | "listening" | "recording" | "working";
 
@@ -73,6 +76,7 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
   const [muted, setMuted] = useState(false);
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  const [live, setLive] = useState(false);
   const [micState, setMicState] = useState<MicState>("off");
   const [interim, setInterim] = useState("");
   const [heard, setHeard] = useState("");
@@ -83,34 +87,108 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
 
   const mic = useRef<Mic | null>(null);
   const rec = useRef<Recording | null>(null);
+  /** true while the visitor wants the microphone on (it is paused while the site speaks). */
+  const liveRef = useRef(false);
+  const lastUse = useRef(0);
+  const langRef = useRef<VoiceLang>("en");
+  const heardRef = useRef<(text: string) => void>(() => {});
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const t = (key: keyof typeof UI) => UI[key][lang];
 
   useEffect(() => {
-    // Browser-only settings, read once after the first render (they differ per visitor).
-    /* eslint-disable react-hooks/set-state-in-effect */
-    setLang(initialLang());
-    setMuted(localStorage.getItem(MUTE_KEY) === "1");
-    setConsent(localStorage.getItem(CONSENT_KEY) === "1");
-    setCanListen(browserSpeechSupported() ? "speech" : recorderSupported() && ai ? "record" : "none");
-    /* eslint-enable react-hooks/set-state-in-effect */
-    warmUpVoices();
-  }, [ai]);
+    langRef.current = lang;
+  }, [lang]);
+
+  const goLive = useCallback((on: boolean) => {
+    liveRef.current = on;
+    lastUse.current = Date.now();
+    setLive(on);
+    if (on) sessionStorage.setItem(LIVE_KEY, "1");
+    else sessionStorage.removeItem(LIVE_KEY);
+  }, []);
+
+  /** Open the microphone (browser speech recognition). It keeps listening until stopped. */
+  const startListening = useCallback(() => {
+    if (mic.current || !liveRef.current) return;
+    setStatus("listening");
+    const m = startMic({
+      lang: VOICE_LANGS[langRef.current].bcp47,
+      handsFree: true,
+      pauseMs: 1200,
+      onCommand: (text) => heardRef.current(text),
+      onInterim: setInterim,
+      onState: (s) => {
+        setMicState(s);
+        if (s === "off" && mic.current === m) {
+          mic.current = null;
+          setStatus((x) => (x === "listening" ? "idle" : x));
+        }
+      },
+      onError: (code) => {
+        goLive(false);
+        setNotice(UI[code === "not-allowed" || code === "service-not-allowed" ? "blocked" : "noMic"][langRef.current]);
+      },
+    });
+    mic.current = m;
+    if (!m) {
+      goLive(false);
+      setStatus("idle");
+    }
+  }, [goLive]);
+
+  /** Close the microphone without turning listening off (used while the site speaks). */
+  const pauseMic = useCallback(() => {
+    const m = mic.current;
+    mic.current = null;
+    m?.stop();
+    setInterim("");
+  }, []);
 
   const stopListening = useCallback(() => {
-    mic.current?.stop();
-    mic.current = null;
+    goLive(false);
+    pauseMic();
     rec.current?.cancel();
     rec.current = null;
-    setInterim("");
     setStatus((s) => (s === "working" ? s : "idle"));
-  }, []);
+  }, [goLive, pauseMic]);
 
   const close = useCallback(() => {
     clearTimeout(closeTimer.current);
     stopListening();
+    stopSpeaking();
     setOpen(false);
   }, [stopListening]);
+
+  useEffect(() => {
+    // Browser-only settings, read once after the first render (they differ per visitor).
+    const speech = browserSpeechSupported();
+    const agreed = localStorage.getItem(CONSENT_KEY) === "1";
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setLang(initialLang());
+    setMuted(localStorage.getItem(MUTE_KEY) === "1");
+    setConsent(agreed);
+    setCanListen(speech ? "speech" : recorderSupported() && ai ? "record" : "none");
+    /* eslint-enable react-hooks/set-state-in-effect */
+    warmUpVoices();
+    // Listening was on before a full page reload: switch it back on. Browsers allow this once
+    // the microphone is allowed for the site; otherwise the visitor taps the mic once.
+    if (!(speech && agreed && sessionStorage.getItem(LIVE_KEY) === "1")) return;
+    const timer = setTimeout(() => {
+      langRef.current = initialLang();
+      goLive(true);
+      startListening();
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [ai, goLive, startListening]);
+
+  // Privacy: switch off after IDLE_OFF_MS without a command.
+  useEffect(() => {
+    if (!live) return;
+    const timer = setInterval(() => {
+      if (Date.now() - lastUse.current > IDLE_OFF_MS && status !== "working") stopListening();
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [live, status, stopListening]);
 
   useEffect(() => () => {
     clearTimeout(closeTimer.current);
@@ -126,20 +204,22 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
 
+  /** Show and speak a line; resolves when it has been spoken. */
   const say = useCallback(
-    (line: LineKey, name = "") => {
+    (line: LineKey, name = ""): Promise<void> => {
       const text = lineText(line, lang, name);
       setReply(text);
-      if (!muted) speak(text, lang, line);
+      return muted ? Promise.resolve() : speak(text, lang, line).done;
     },
     [lang, muted],
   );
 
   const run = useCallback(
-    (action: NavAction) => {
+    (action: NavAction): Promise<void> => {
       const step = resolveNav(action, catalog, lang);
-      say(step.line, step.name);
-      const done = () => {
+      const spoken = say(step.line, step.name);
+      // The panel folds away so the page is visible; listening (if on) carries on.
+      const fold = () => {
         clearTimeout(closeTimer.current);
         closeTimer.current = setTimeout(() => setOpen(false), 1400);
       };
@@ -148,7 +228,7 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
           const [path, hash] = step.href.split("#");
           if (hash && path === window.location.pathname) document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
           else router.push(step.href);
-          done();
+          fold();
           break;
         }
         case "quote": {
@@ -167,25 +247,28 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
         }
         case "back":
           router.back();
-          done();
+          fold();
           break;
         case "none":
           break;
       }
+      return spoken;
     },
     [catalog, lang, openQuote, router, say],
   );
 
   const handleCommand = useCallback(
-    async (text: string) => {
+    async (text: string): Promise<void> => {
       const command = text.trim().slice(0, 200);
       if (!command) return;
+      lastUse.current = Date.now();
       setHeard(command);
       setNotice("");
       const local = matchLocally(command, catalog);
       if (local) return run(local);
       if (!ai) return say("unclear");
       setStatus("working");
+      let next: Promise<void>;
       try {
         const res = await fetch("/api/voice", {
           method: "POST",
@@ -194,17 +277,33 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
         });
         const data = (await res.json().catch(() => null)) as NavApiResponse | null;
         const action = data?.ok ? navActionSchema.safeParse(data.action) : null;
-        if (action?.success) run(action.data);
-        else if (data?.ok) say("unclear");
-        else say(data?.error === "limit" || data?.error === "off" ? "busy" : "unclear");
+        if (action?.success) next = run(action.data);
+        else if (data?.ok) next = say("unclear");
+        else next = say(data?.error === "limit" || data?.error === "off" ? "busy" : "unclear");
       } catch {
-        say("busy");
-      } finally {
-        setStatus("idle");
+        next = say("busy");
       }
+      setStatus("idle");
+      return next;
     },
     [ai, catalog, lang, run, say],
   );
+
+  // A sentence from the microphone: pause listening while acting and speaking,
+  // so the site never hears its own voice, then listen again.
+  useEffect(() => {
+    heardRef.current = (text: string) => {
+      if (isStop(text)) {
+        stopListening();
+        setHeard(text);
+        return;
+      }
+      pauseMic();
+      void handleCommand(text).finally(() => {
+        if (liveRef.current) startListening();
+      });
+    };
+  }, [handleCommand, pauseMic, startListening, stopListening]);
 
   const sendRecording = useCallback(
     async (r: Recording) => {
@@ -219,10 +318,10 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
         const data = (await res.json().catch(() => null)) as NavTranscribeResponse | null;
         setStatus("idle");
         if (data?.ok && data.text) await handleCommand(data.text);
-        else say(data && !data.ok && (data.error === "limit" || data.error === "off") ? "busy" : "unclear");
+        else void say(data && !data.ok && (data.error === "limit" || data.error === "off") ? "busy" : "unclear");
       } catch {
         setStatus("idle");
-        say("busy");
+        void say("busy");
       }
     },
     [handleCommand, lang, say],
@@ -233,25 +332,8 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
     setNotice("");
     setReply("");
     if (canListen === "speech") {
-      mic.current?.stop();
-      setStatus("listening");
-      mic.current = startMic({
-        lang: VOICE_LANGS[lang].bcp47,
-        handsFree: false,
-        pauseMs: 1200,
-        idleMs: 8000,
-        onCommand: (text) => void handleCommand(text),
-        onInterim: setInterim,
-        onState: (s) => {
-          setMicState(s);
-          if (s === "off") {
-            mic.current = null;
-            setStatus((x) => (x === "listening" ? "idle" : x));
-          }
-        },
-        onError: (code) => setNotice(code === "not-allowed" || code === "service-not-allowed" ? t("blocked") : t("noMic")),
-      });
-      if (!mic.current) setStatus("idle");
+      goLive(true);
+      startListening();
       return;
     }
     if (canListen === "record") {
@@ -279,16 +361,18 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
     }
     setNotice(t("noMic"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canListen, handleCommand, lang, sendRecording]);
+  }, [canListen, goLive, sendRecording, startListening]);
 
-  const toggleOpen = () => {
-    if (open) return close();
+  const onMainButton = () => {
     clearTimeout(closeTimer.current);
+    // Listening with the panel folded away: the red button stops it.
+    if (live && !open) return stopListening();
+    if (open) return close();
     setOpen(true);
     setHeard("");
     setReply("");
     setNotice("");
-    if (consent && canListen !== "none") void listen();
+    if (consent && canListen !== "none" && !live) void listen();
   };
 
   const agree = () => {
@@ -298,9 +382,12 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
   };
 
   const chooseLang = (l: VoiceLang) => {
-    stopListening();
+    const wasLive = liveRef.current;
+    pauseMic();
     setLang(l);
+    langRef.current = l;
     localStorage.setItem(LANG_KEY, l);
+    if (wasLive) startListening();
   };
 
   const toggleMute = () => {
@@ -314,26 +401,29 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
     e.preventDefault();
     const text = typed;
     setTyped("");
-    stopListening();
-    void handleCommand(text);
+    const wasLive = liveRef.current;
+    pauseMic();
+    void handleCommand(text).finally(() => {
+      if (wasLive && liveRef.current) startListening();
+    });
   };
 
-  const busy = status !== "idle";
-  const live = status === "listening" || status === "recording";
+  const hot = live || status === "recording";
   const bottom = pageProduct ? "bottom-24 md:bottom-5" : "bottom-5";
+  const mainLabel = live && !open ? t("stop") : t("open");
 
   return (
     <>
       <button
         type="button"
-        onClick={toggleOpen}
+        onClick={onMainButton}
         aria-expanded={open}
         aria-controls="voice-nav-panel"
-        aria-label={t("open")}
-        title={t("open")}
-        className={`fixed left-5 z-40 grid size-14 place-items-center rounded-full text-white shadow-[0_10px_24px_-8px_rgba(0,0,0,0.5)] transition-transform hover:scale-105 ${bottom} ${live ? "bg-redonion" : "bg-plum"}`}
+        aria-label={mainLabel}
+        title={mainLabel}
+        className={`fixed left-5 z-40 grid size-14 place-items-center rounded-full text-white shadow-[0_10px_24px_-8px_rgba(0,0,0,0.5)] transition-transform hover:scale-105 ${bottom} ${hot ? "bg-redonion" : "bg-plum"}`}
       >
-        {live && <span className="absolute inset-0 animate-ping rounded-full bg-redonion/40" aria-hidden />}
+        {hot && <span className="absolute inset-0 animate-ping rounded-full bg-redonion/40" aria-hidden />}
         <MicIcon className="relative size-6" />
       </button>
 
@@ -380,7 +470,7 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
             </div>
           ) : (
             <div className="mt-3 min-h-16 text-sm" aria-live="polite">
-              {status === "listening" && <p className="font-semibold text-redonion">{micState === "on" ? t("listening") : "…"}</p>}
+              {live && status !== "working" && <p className="font-semibold text-redonion">{micState === "on" ? t("listening") : "…"}</p>}
               {status === "recording" && <p className="font-semibold text-redonion">{t("recording")}</p>}
               {status === "working" && <p className="text-dusk">{t("working")}</p>}
               {interim && <p className="mt-1 italic text-dusk">{interim}</p>}
@@ -410,17 +500,16 @@ export function VoiceNav({ catalog, ai }: { catalog: VoiceCatalog; ai: boolean }
             {canListen !== "none" && consent && (
               <button
                 type="button"
-                onClick={() => (live && canListen === "speech" ? stopListening() : void listen())}
-                disabled={status === "working"}
-                aria-label={live ? t("stop") : t("speak")}
-                title={live ? t("stop") : t("speak")}
-                className={`grid size-9 shrink-0 place-items-center rounded-full text-white disabled:opacity-50 ${live ? "bg-redonion" : "bg-saffron text-ink"}`}
+                onClick={() => (live ? stopListening() : void listen())}
+                disabled={status === "working" && !live}
+                aria-label={hot ? t("stop") : t("speak")}
+                title={hot ? t("stop") : t("speak")}
+                className={`grid size-9 shrink-0 place-items-center rounded-full disabled:opacity-50 ${hot ? "bg-redonion text-white" : "bg-saffron text-ink"}`}
               >
                 <MicIcon className="size-4" />
               </button>
             )}
           </form>
-          {busy && <span className="sr-only">{t("working")}</span>}
         </div>
       )}
     </>

@@ -102,6 +102,8 @@ Every admin page has a microphone button (bottom right). Say a command in Gujara
   really delete (inside the site's "are you sure?" box) and Sign out need a spoken "હા / yes" (or the Yes button);
   "ના / no" cancels. "બંધ કર / stop" stops at once. Each admin has a daily cap (`VOICE_DAILY_LIMIT`, default 300).
 - **Hands-free:** tick *હેન્ડ્સ-ફ્રી* in the panel to keep listening without pressing the button (browser engine only).
+  The Products and Enquiries filters change the page without a reload, so listening carries on; after a real reload
+  (browser reload button) it switches itself back on when the browser allows it, otherwise press the mic once.
 - **Teach it words:** add lines to `src/lib/voice/glossary.ts` when it misunderstands a word you use.
 - **Change the AI:** `VOICE_LLM_MODEL` picks another Groq model; `VOICE_LLM_PROVIDER=openai-compatible` with
   `VOICE_LLM_BASE_URL` and `VOICE_LLM_API_KEY` uses any OpenAI-style provider. A different API shape (such as
@@ -121,7 +123,9 @@ enquiry form (the visitor still fills and sends it), scroll, or go back. Nothing
   (`openai/gpt-oss-20b`). The answer must be one action from the allowlist and name a real slug; admin, API and
   outside links are refused on the server and again in the browser. The AI never writes what is spoken: all spoken
   sentences are fixed (`LINES` in `public.ts`).
-- **Voice in:** the browser's speech recognition (Chrome, Edge, Safari). Other browsers record a short clip for
+- **Voice in:** the browser's speech recognition (Chrome, Edge, Safari). One tap keeps it listening across pages
+  (paused while the site speaks, so it never hears itself) until the visitor taps the red button, says "બંધ કર / stop",
+  or says nothing for 3 minutes. After a full reload it switches itself back on where the browser allows it. Other browsers record a short clip for
   Groq Whisper (`POST /api/voice/transcribe`, max 8 s / 1 MB, not stored). Typing always works.
 - **Voice out:** the device's own voice (free). If the device has no voice for the language (Gujarati on many iPhones
   and Windows PCs), a pre-recorded MP3 is played once `npm run voice:clips` has been run with a Google Cloud

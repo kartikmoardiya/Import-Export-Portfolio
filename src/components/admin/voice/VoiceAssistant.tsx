@@ -27,6 +27,8 @@ type Settings = { lang: VoiceLang; engine: Engine; handsFree: boolean };
 type Status = "idle" | "listening" | "recording" | "transcribing" | "thinking" | "acting" | "confirm";
 
 const SETTINGS_KEY = "jd-voice-settings";
+/** Set while hands-free listening is on, so it comes back on by itself after a full page reload. */
+const LIVE_KEY = "jd-voice-live";
 const HISTORY_SIZE = 4;
 
 function loadSettings(): Settings {
@@ -247,6 +249,7 @@ export function VoiceAssistant() {
   // ------------------------------------------------------------ microphone
 
   function stopListening() {
+    sessionStorage.removeItem(LIVE_KEY);
     const mic = micRef.current;
     micRef.current = null;
     mic?.stop();
@@ -273,13 +276,17 @@ export function VoiceAssistant() {
           if (statusRef.current === "listening") setStatusBoth("idle");
         }
       },
-      onError: (code) => setError(MIC_ERRORS[code] ?? `માઇક એરર: ${code}`),
+      onError: (code) => {
+        sessionStorage.removeItem(LIVE_KEY);
+        setError(MIC_ERRORS[code] ?? `માઇક એરર: ${code}`);
+      },
     });
     if (!mic) {
       setError("આ બ્રાઉઝર બોલેલું ઓળખી શકતું નથી. Chrome કે Edge વાપરો, અથવા Whisper પસંદ કરો.");
       return;
     }
     micRef.current = mic;
+    if (handsFree) sessionStorage.setItem(LIVE_KEY, "1");
     if (statusRef.current === "idle") setStatusBoth("listening");
   }
 
@@ -351,7 +358,20 @@ export function VoiceAssistant() {
     });
   }
 
-  // Stop the microphone when the admin panel is left.
+  // Hands-free was on before a full page reload (a plain link, the browser's reload button):
+  // start again by itself. Browsers allow this once the microphone is allowed for the site;
+  // if they ask again, the admin sees the message and presses the mic once.
+  useEffect(() => {
+    const { engine, handsFree } = settingsRef.current;
+    if (sessionStorage.getItem(LIVE_KEY) !== "1" || engine !== "browser" || !handsFree) return;
+    const timer = setTimeout(() => {
+      if (!micRef.current) startBrowserListening();
+    }, 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Stop the microphone when the admin panel is left (hands-free comes back on return).
   useEffect(() => () => {
     micRef.current?.stop();
     recordingRef.current?.cancel();
