@@ -84,6 +84,28 @@ Other commands: `npm run build`, `npm run start`, `npm run lint`, `npm run typec
 - `npm run test:catalog` runs an integration test against the database and Cloudinary in `.env.local`. It creates `zz-test-*` records and images and removes them again.
 - Server logic is in `src/lib/catalog.ts` (no auth, reusable by scripts); server actions with the session check are in `src/lib/actions/catalog.ts`; which public pages get revalidated is in `src/lib/revalidate.ts`.
 
+## Admin: voice assistant
+
+Every admin page has a microphone button (bottom right). Say a command in Gujarati, Hindi or English, for example
+"Products ખોલ", "Garlic શોધ", "White Onion Powder ડિલીટ કર", "નીચે જા", "Enquiries માં નવી બતાવ".
+
+- **Setup:** put a Groq API key (free at <https://console.groq.com/keys>) in `GROQ_API_KEY`, in `.env.local` and in
+  Vercel (*Project > Settings > Environment Variables*), then redeploy. The key is only used on the server.
+- **How it works:** the browser turns speech into text (Chrome/Edge speech recognition, free; or Groq Whisper, chosen
+  in the panel). `src/components/admin/voice/scan.ts` lists every visible link, button and field on the page with a
+  number. `POST /api/admin/voice` (admin only) sends the command and that list to the AI, which answers with actions
+  such as `click #7`, `fill #3`, `navigate /admin/products` (`src/lib/voice/`). `execute.ts` highlights the element and
+  does it. One command may take up to 3 pages ("open products and search garlic").
+- **Safety:** only elements from the scan can be used, only same-site links, never password fields. Buttons that
+  really delete (inside the site's "are you sure?" box) and Sign out need a spoken "હા / yes" (or the Yes button);
+  "ના / no" cancels. "બંધ કર / stop" stops at once. Each admin has a daily cap (`VOICE_DAILY_LIMIT`, default 300).
+- **Hands-free:** tick *હેન્ડ્સ-ફ્રી* in the panel to keep listening without pressing the button (browser engine only).
+- **Teach it words:** add lines to `src/lib/voice/glossary.ts` when it misunderstands a word you use.
+- **Change the AI:** `VOICE_LLM_MODEL` picks another Groq model; `VOICE_LLM_PROVIDER=openai-compatible` with
+  `VOICE_LLM_BASE_URL` and `VOICE_LLM_API_KEY` uses any OpenAI-style provider. A different API shape (such as
+  Claude's) needs one more small adapter in `src/lib/voice/llm.ts`.
+- `npm run test:voice` checks the server side offline (no key, no database).
+
 ## Project layout
 
 ```
