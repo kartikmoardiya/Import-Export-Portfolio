@@ -1,5 +1,6 @@
 import "server-only";
 import { headers } from "next/headers";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import type { Session } from "next-auth";
 import { auth } from "@/auth";
@@ -15,10 +16,12 @@ function isAdminSession(session: Session | null): session is AdminSession {
  * Redirects to the login page when there is no valid admin session.
  */
 export async function requireAdmin(): Promise<AdminSession> {
-  // Read request data first: Auth.js calls new Date() to check the session
-  // expiry, which Next 16 Cache Components rejects during prerendering unless
-  // the render is already marked as request-time.
+  // Wait for the real request first: Auth.js calls new Date() to check the
+  // session expiry, which Next 16 Cache Components rejects during prerendering.
+  // headers() alone is not enough: Partial Prefetching prerenders with request
+  // headers available (runtime prefetch). connection() stops prerendering here.
   await headers();
+  await connection();
   const session = await auth();
   if (!isAdminSession(session)) redirect("/admin/login");
   return session;
@@ -32,6 +35,7 @@ export async function requireAdminApi(): Promise<
   { session: AdminSession; response?: never } | { session?: never; response: Response }
 > {
   await headers();
+  await connection();
   const session = await auth();
   if (!isAdminSession(session)) {
     return { response: Response.json({ error: "Unauthorized" }, { status: 401 }) };
