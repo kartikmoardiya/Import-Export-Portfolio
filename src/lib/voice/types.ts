@@ -12,7 +12,7 @@ export type VoiceLang = keyof typeof VOICE_LANGS;
 export const VOICE_LANG_KEYS = Object.keys(VOICE_LANGS) as VoiceLang[];
 
 /** How many times one spoken command may go page -> AI -> action before it stops. */
-export const MAX_ROUNDS = 3;
+export const MAX_ROUNDS = 5;
 
 export const ELEMENT_KINDS = ["link", "button", "input", "textarea", "select", "checkbox"] as const;
 
@@ -32,7 +32,7 @@ export const pageElementSchema = z.object({
 export type PageElement = z.infer<typeof pageElementSchema>;
 
 export const voiceRequestSchema = z.object({
-  transcript: z.string().trim().min(1).max(500),
+  transcript: z.string().trim().min(1).max(1000),
   lang: z.enum(VOICE_LANG_KEYS as [VoiceLang, ...VoiceLang[]]),
   round: z.number().int().min(1).max(MAX_ROUNDS).default(1),
   page: z.object({

@@ -95,7 +95,9 @@ Every admin page has a microphone button (bottom right). Say a command in Gujara
   in the panel). `src/components/admin/voice/scan.ts` lists every visible link, button and field on the page with a
   number. `POST /api/admin/voice` (admin only) sends the command and that list to the AI, which answers with actions
   such as `click #7`, `fill #3`, `navigate /admin/products` (`src/lib/voice/`). `execute.ts` highlights the element and
-  does it. One command may take up to 3 pages ("open products and search garlic").
+  does it. One command may take up to 5 pages ("open products and search garlic"). The microphone joins a long sentence
+  spoken with pauses into one command (it waits for about 1.6 s of silence), restarts itself when the browser ends a
+  session, and recycles a session that has gone quiet for 20 s.
 - **Safety:** only elements from the scan can be used, only same-site links, never password fields. Buttons that
   really delete (inside the site's "are you sure?" box) and Sign out need a spoken "હા / yes" (or the Yes button);
   "ના / no" cancels. "બંધ કર / stop" stops at once. Each admin has a daily cap (`VOICE_DAILY_LIMIT`, default 300).

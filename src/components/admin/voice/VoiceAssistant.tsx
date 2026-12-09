@@ -16,7 +16,7 @@ import {
 } from "@/lib/voice/types";
 import { runAction, waitForSettle } from "./execute";
 import { scanPage, type PageScan } from "./scan";
-import { browserSpeechSupported, listen, record, recorderSupported, type Listener, type Recording } from "./speech";
+import { browserSpeechSupported, record, recorderSupported, startMic, type Mic, type MicState, type Recording } from "./speech";
 
 // The admin's voice assistant: a microphone button on every admin page.
 // Speak a command; the page is scanned, the AI picks what to click or type,
@@ -84,11 +84,11 @@ export function VoiceAssistant() {
   const [interim, setInterim] = useState("");
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
-  const [micOn, setMicOn] = useState(false);
+  const [micState, setMicState] = useState<MicState>("off");
 
   const settingsRef = useRef(settings);
   const statusRef = useRef<Status>("idle");
-  const listenerRef = useRef<Listener | null>(null);
+  const micRef = useRef<Mic | null>(null);
   const recordingRef = useRef<Recording | null>(null);
   const runIdRef = useRef(0);
   const pendingRef = useRef<Pending | null>(null);
@@ -105,7 +105,7 @@ export function VoiceAssistant() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   }, [settings]);
 
-  const restingStatus = (): Status => (listenerRef.current && settingsRef.current.handsFree ? "listening" : "idle");
+  const restingStatus = (): Status => (micRef.current && settingsRef.current.handsFree ? "listening" : "idle");
 
   // ------------------------------------------------------------ running a command
 
@@ -155,7 +155,7 @@ export function VoiceAssistant() {
           round,
           page: scan.page,
           elements: scan.elements,
-          history: [...historyRef.current, ...done.map((d) => `this command: ${d}`)].slice(-10),
+          history: [...historyRef.current, ...done.map((d) => `this command: ${d}`.slice(0, 300))].slice(-10),
         }),
         true,
       );
@@ -231,7 +231,8 @@ export function VoiceAssistant() {
       }
       pendingRef.current = null; // something else was said: drop the question, treat it as a new command
     } else if (statusRef.current === "thinking" || statusRef.current === "acting") {
-      return; // busy; hands-free keeps hearing while we work
+      setReply("હજી પહેલો કમાન્ડ ચાલે છે. એ પૂરો થાય પછી ફરી બોલો.");
+      return;
     }
     setError("");
     setReply("");
@@ -246,10 +247,10 @@ export function VoiceAssistant() {
   // ------------------------------------------------------------ microphone
 
   function stopListening() {
-    const l = listenerRef.current;
-    listenerRef.current = null;
-    l?.stop();
-    setMicOn(false);
+    const mic = micRef.current;
+    micRef.current = null;
+    mic?.stop();
+    setMicState("off");
     recordingRef.current?.cancel();
     recordingRef.current = null;
     setInterim("");
@@ -257,32 +258,28 @@ export function VoiceAssistant() {
 
   function startBrowserListening() {
     const { lang, handsFree } = settingsRef.current;
-    const listener = listen({
+    if (!window.isSecureContext) {
+      setError("માઇક માટે સાઇટ https:// (અથવા localhost) પર ખોલો, નહીંતર બ્રાઉઝર દર વખતે મંજૂરી માગશે.");
+    }
+    const mic = startMic({
       lang: VOICE_LANGS[lang].bcp47,
-      continuous: handsFree,
+      handsFree,
       onInterim: setInterim,
-      onFinal: (t) => handleRef.current(t),
-      onError: (code) => {
-        if (code === "no-speech" || code === "aborted") return;
-        setError(MIC_ERRORS[code] ?? `માઇક એરર: ${code}`);
-        if (code in MIC_ERRORS) setSettings((s) => ({ ...s, handsFree: false }));
+      onCommand: (t) => handleRef.current(t),
+      onState: (state) => {
+        setMicState(state);
+        if (state === "off" && micRef.current === mic) {
+          micRef.current = null;
+          if (statusRef.current === "listening") setStatusBoth("idle");
+        }
       },
-      onEnd: () => {
-        if (listenerRef.current !== listener) return; // stopped on purpose
-        listenerRef.current = null;
-        setMicOn(false);
-        setInterim("");
-        // Browsers stop after a while of silence; hands-free starts again.
-        if (settingsRef.current.handsFree) setTimeout(() => !listenerRef.current && startBrowserListening(), 300);
-        else if (statusRef.current === "listening") setStatusBoth("idle");
-      },
+      onError: (code) => setError(MIC_ERRORS[code] ?? `માઇક એરર: ${code}`),
     });
-    if (!listener) {
+    if (!mic) {
       setError("આ બ્રાઉઝર બોલેલું ઓળખી શકતું નથી. Chrome કે Edge વાપરો, અથવા Whisper પસંદ કરો.");
       return;
     }
-    listenerRef.current = listener;
-    setMicOn(true);
+    micRef.current = mic;
     if (statusRef.current === "idle") setStatusBoth("listening");
   }
 
@@ -334,7 +331,7 @@ export function VoiceAssistant() {
       void toggleWhisperRecording();
       return;
     }
-    if (listenerRef.current) {
+    if (micRef.current) {
       stopListening();
       if (s === "listening") setStatusBoth("idle");
       return;
@@ -356,11 +353,11 @@ export function VoiceAssistant() {
 
   // Stop the microphone when the admin panel is left.
   useEffect(() => () => {
-    listenerRef.current?.stop();
+    micRef.current?.stop();
     recordingRef.current?.cancel();
   }, []);
 
-  const live = micOn || status === "recording";
+  const live = micState !== "off" || status === "recording";
   const busy = status === "thinking" || status === "acting" || status === "transcribing";
 
   return (
@@ -413,7 +410,7 @@ export function VoiceAssistant() {
 
           <p className={`text-xs ${live ? "text-red-600" : "text-stone-500"}`} aria-live="polite">
             {STATUS_TEXT[status]}
-            {micOn && status !== "listening" ? " · માઇક ચાલુ છે" : ""}
+            {micState === "starting" ? " · માઇક શરૂ થાય છે…" : micState === "on" && status !== "listening" ? " · માઇક ચાલુ છે" : ""}
           </p>
           {heard || interim ? (
             <p className="mt-2 rounded bg-stone-100 px-2 py-1.5 text-stone-800">
@@ -450,7 +447,7 @@ export function VoiceAssistant() {
         aria-label={live ? "Stop listening" : busy ? "Cancel voice command" : "Start voice command"}
         aria-pressed={live}
         className={`flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-colors focus:outline-none focus:ring-4 focus:ring-amber-300 ${
-          live ? "animate-pulse bg-red-600 hover:bg-red-700" : busy ? "bg-stone-700" : "bg-amber-600 hover:bg-amber-700"
+          live ? `${micState === "on" || status === "recording" ? "animate-pulse" : ""} bg-red-600 hover:bg-red-700` : busy ? "bg-stone-700" : "bg-amber-600 hover:bg-amber-700"
         }`}
       >
         {busy ? (
