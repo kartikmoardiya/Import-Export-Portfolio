@@ -75,16 +75,16 @@ export function parsePlan(raw: unknown, lang: VoiceLang): VoicePlan {
   return { actions: [{ type: "say", say: repeat[lang] }], done: true };
 }
 
-/** One round: send the page and the command, get back the actions to run. */
-export async function decideActions(req: VoiceRequest, config: VoiceConfig): Promise<VoicePlan> {
+/** Send one system + user message in JSON mode and return the parsed JSON (null when unusable). */
+export async function chatJson(config: VoiceConfig, system: string, user: string, maxTokens = 1200): Promise<unknown> {
   const body: Record<string, unknown> = {
     model: config.model,
     temperature: 0,
-    max_completion_tokens: 1200,
+    max_completion_tokens: maxTokens,
     response_format: { type: "json_object" },
     messages: [
-      { role: "system", content: VOICE_SYSTEM_PROMPT },
-      { role: "user", content: buildUserMessage(req) },
+      { role: "system", content: system },
+      { role: "user", content: user },
     ],
   };
   // Reasoning models on Groq think before answering; little thinking is needed here and keeps it fast.
@@ -106,14 +106,20 @@ export async function decideActions(req: VoiceRequest, config: VoiceConfig): Pro
     throw providerError(res.status);
   }
   const data = (await res.json().catch(() => null)) as { choices?: { message?: { content?: string | null } }[] } | null;
-  const content = data?.choices?.[0]?.message?.content ?? "";
-  return parsePlan(extractJson(content), req.lang);
+  return extractJson(data?.choices?.[0]?.message?.content ?? "");
+}
+
+/** One round: send the page and the command, get back the actions to run. */
+export async function decideActions(req: VoiceRequest, config: VoiceConfig): Promise<VoicePlan> {
+  return parsePlan(await chatJson(config, VOICE_SYSTEM_PROMPT, buildUserMessage(req)), req.lang);
 }
 
 /** Speech to text with a Whisper model (used when the browser cannot recognise speech itself). */
 export async function transcribe(audio: Blob, lang: VoiceLang, config: VoiceConfig): Promise<string> {
   const form = new FormData();
-  form.append("file", audio, "speech.webm");
+  // Safari records mp4, Firefox ogg, Chrome webm; Whisper reads the format from the file name.
+  const ext = /mp4|m4a|aac/.test(audio.type) ? "mp4" : /ogg/.test(audio.type) ? "ogg" : "webm";
+  form.append("file", audio, `speech.${ext}`);
   form.append("model", config.sttModel);
   form.append("language", lang);
   form.append("temperature", "0");
