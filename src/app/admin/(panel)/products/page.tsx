@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { CloudImage } from "@/components/admin/CloudImage";
 import { ProductRowActions } from "@/components/admin/ProductRowActions";
@@ -46,7 +47,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
         </Link>
       </PageHeader>
 
-      <form method="get" className="mb-4 grid gap-2 rounded-lg border border-stone-200 bg-white p-3 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1fr_auto]">
+      <Form action="/admin/products" className="mb-4 grid gap-2 rounded-lg border border-stone-200 bg-white p-3 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1fr_auto]">
         <input name="q" defaultValue={q} placeholder="Search by name…" className={inputCls} aria-label="Search by name" />
         <select name="category" defaultValue={category} className={inputCls} aria-label="Filter by category">
           <option value="">All categories</option>
@@ -71,7 +72,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
             </Link>
           ) : null}
         </div>
-      </form>
+      </Form>
 
       {list.rows.length === 0 ? (
         <div className="rounded-lg border border-dashed border-stone-300 bg-white p-8 text-center text-stone-600">

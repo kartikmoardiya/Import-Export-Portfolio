@@ -4,6 +4,7 @@ import { EnquiryProvider } from "./enquiry/EnquiryProvider";
 import { Providers } from "./Providers";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { VoiceNavButton } from "./voice/VoiceNavButton";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 /** Header, footer, floating WhatsApp and motion providers around a public page. */
@@ -30,6 +31,9 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         </Suspense>
         <Suspense fallback={null}>
           <WhatsAppButton />
+        </Suspense>
+        <Suspense fallback={null}>
+          <VoiceNavButton />
         </Suspense>
         </EnquiryProvider>
       </Providers>

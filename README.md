@@ -102,11 +102,41 @@ Every admin page has a microphone button (bottom right). Say a command in Gujara
   really delete (inside the site's "are you sure?" box) and Sign out need a spoken "હા / yes" (or the Yes button);
   "ના / no" cancels. "બંધ કર / stop" stops at once. Each admin has a daily cap (`VOICE_DAILY_LIMIT`, default 300).
 - **Hands-free:** tick *હેન્ડ્સ-ફ્રી* in the panel to keep listening without pressing the button (browser engine only).
+  The Products and Enquiries filters change the page without a reload, so listening carries on; after a real reload
+  (browser reload button) it switches itself back on when the browser allows it, otherwise press the mic once.
 - **Teach it words:** add lines to `src/lib/voice/glossary.ts` when it misunderstands a word you use.
 - **Change the AI:** `VOICE_LLM_MODEL` picks another Groq model; `VOICE_LLM_PROVIDER=openai-compatible` with
   `VOICE_LLM_BASE_URL` and `VOICE_LLM_API_KEY` uses any OpenAI-style provider. A different API shape (such as
   Claude's) needs one more small adapter in `src/lib/voice/llm.ts`.
-- `npm run test:voice` checks the server side offline (no key, no database).
+- `npm run test:voice` checks the server side of both voice helpers offline (no key, no database).
+
+## Public website: voice navigation
+
+Every public page has a microphone button (bottom left; WhatsApp stays bottom right). A visitor says or types where to
+go in Gujarati, Hindi or English ("લસણ પાવડર બતાવો", "Contact ખોલો", "ભાવ પૂછવો છે", "नीचे जाओ") and the site goes
+there and says one short line back. **Navigation only:** it can open a page, a category or a product, open the price
+enquiry form (the visitor still fills and sends it), scroll, or go back. Nothing else exists in its code.
+
+- **Works without setup:** product, category and page names are matched in the browser (`matchLocally` in
+  `src/lib/voice/public.ts`), with Gujarati and Hindi words in `NAV_ALIASES`. Most commands never reach the AI.
+- **AI only when unsure:** `POST /api/voice` sends the text and the list of category and product names to Groq
+  (`openai/gpt-oss-20b`). The answer must be one action from the allowlist and name a real slug; admin, API and
+  outside links are refused on the server and again in the browser. The AI never writes what is spoken: all spoken
+  sentences are fixed (`LINES` in `public.ts`).
+- **Voice in:** the browser's speech recognition (Chrome, Edge, Safari). One tap keeps it listening across pages
+  (paused while the site speaks, so it never hears itself) until the visitor taps the red button, says "બંધ કર / stop",
+  or says nothing for 3 minutes. After a full reload it switches itself back on where the browser allows it. Other browsers record a short clip for
+  Groq Whisper (`POST /api/voice/transcribe`, max 8 s / 1 MB, not stored). Typing always works.
+- **Voice out:** the device's own voice (free). If the device has no voice for the language (Gujarati on many iPhones
+  and Windows PCs), a pre-recorded MP3 is played once `npm run voice:clips` has been run with a Google Cloud
+  Text-to-Speech key (`GOOGLE_TTS_API_KEY`; free tier); commit the files it makes. Visitors can mute it.
+- **Limits:** per IP 20 AI calls an hour and 60 a day; the whole site 600 AI calls and 300 Whisper calls a day
+  (`PUBLIC_VOICE_DAILY_LIMIT`, `PUBLIC_VOICE_STT_DAILY_LIMIT`). Over a limit, typing and name matching keep working.
+  Only calls from our own pages are accepted.
+- **Settings:** `PUBLIC_VOICE_ENABLED=false` hides the button. `PUBLIC_VOICE_API_KEY` gives visitors their own Groq key
+  (recommended, so visitors can never use up the admin assistant's quota); without it `GROQ_API_KEY` is used, and
+  without any key the helper still works by name matching. `PUBLIC_VOICE_LLM_MODEL`, `PUBLIC_VOICE_STT_MODEL` optional.
+- **Privacy:** the microphone opens only after a tap and a one-time note; no audio or text is stored, IPs are hashed.
 
 ## Project layout
 

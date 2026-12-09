@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { Badge, PageHeader, btnPrimary, btnSecondary, inputCls } from "@/components/admin/ui";
@@ -29,7 +30,7 @@ export default async function AdminEnquiriesPage({ searchParams }: PageProps<"/a
         </a>
       </PageHeader>
 
-      <form key={enquiryQueryString(filters)} method="get" className="mb-4 grid gap-2 rounded-lg border border-stone-200 bg-white p-3 sm:grid-cols-2 lg:grid-cols-3">
+      <Form key={enquiryQueryString(filters)} action="/admin/enquiries" className="mb-4 grid gap-2 rounded-lg border border-stone-200 bg-white p-3 sm:grid-cols-2 lg:grid-cols-3">
         <input name="q" defaultValue={filters.q} placeholder="Search name, email or company…" className={inputCls} aria-label="Search" />
         <select name="status" defaultValue={filters.status} className={inputCls} aria-label="Filter by status">
           <option value="">All statuses</option>
@@ -64,7 +65,7 @@ export default async function AdminEnquiriesPage({ searchParams }: PageProps<"/a
             </Link>
           ) : null}
         </div>
-      </form>
+      </Form>
 
       {filters.email === "failed" ? <p className="mb-3 text-sm font-medium text-red-700">Showing only enquiries whose email notification was not sent.</p> : null}
 

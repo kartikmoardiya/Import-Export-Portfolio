@@ -6,6 +6,7 @@ import { getSettingsValues } from "@/lib/catalog";
 import { publicValue } from "@/lib/placeholder";
 import type { Moq } from "@/lib/product-fields";
 import type { SettingsValues } from "@/lib/settings-fields";
+import type { VoiceCatalog } from "@/lib/voice/public";
 
 export type CategoryTreeItem = {
   id: string;
@@ -323,4 +324,17 @@ export async function getCompanyFacts(): Promise<CompanyFact[]> {
   if (settings.packingMoq) facts.push({ label: "Packing and MOQ", text: settings.packingMoq });
   if (settings.certificates) facts.push({ label: "Certificates", text: settings.certificates });
   return facts;
+}
+
+/** Names and slugs of every visible category and product, for the public voice helper. */
+export async function getVoiceCatalog(): Promise<VoiceCatalog> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const cats = await loadVisibleCategories();
+  const products = await loadProducts({}, cats);
+  return {
+    categories: cats.map((c) => ({ name: c.name, slug: c.slug })),
+    products: products.filter((p) => p.categorySlug).map((p) => ({ name: p.name, slug: p.slug, categorySlug: p.categorySlug })),
+  };
 }
