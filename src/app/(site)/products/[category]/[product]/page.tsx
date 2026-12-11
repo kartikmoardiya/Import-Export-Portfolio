@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProductCard } from "@/components/site/Cards";
 import { ProductPageEnquiry, QuoteButton, WhatsAppLink } from "@/components/site/enquiry/EnquiryButtons";
 import { InlineEnquiry } from "@/components/site/enquiry/InlineEnquiry";
 import { Gallery } from "@/components/site/Gallery";
 import { OrderInfo } from "@/components/site/OrderInfo";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
+import { ProductPageSkeleton } from "@/components/site/Skeletons";
 import { Breadcrumbs, Container, JsonLd, Section, btnOutline, btnPlum } from "@/components/site/ui";
 import { getCatalogSlugs, getProductPage, getSiteSettings } from "@/lib/queries";
 import { productDescription, productMetadata } from "@/lib/seo";
@@ -27,7 +29,17 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   return productMetadata(data.product);
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[category]/[product]">) {
+// The page itself does not read the URL. The product is resolved inside <Suspense>, so the shared
+// App Shell (site header, footer, skeleton) is the same for every product link and navigation is instant.
+export default function ProductPage({ params }: PageProps<"/products/[category]/[product]">) {
+  return (
+    <Suspense fallback={<ProductPageSkeleton />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductContent({ params }: Pick<PageProps<"/products/[category]/[product]">, "params">) {
   const { category: categorySlug, product: productSlug } = await params;
   const [data, settings] = await Promise.all([getProductPage(categorySlug, productSlug), getSiteSettings()]);
   if (!data) notFound();
