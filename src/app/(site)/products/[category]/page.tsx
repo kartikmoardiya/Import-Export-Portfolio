@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ProductCard } from "@/components/site/Cards";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
+import { CategoryPageSkeleton } from "@/components/site/Skeletons";
 import { PageHeader, Section } from "@/components/site/ui";
 import { getCatalogSlugs, getCategoryPage } from "@/lib/queries";
 
@@ -35,7 +37,17 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   };
 }
 
-export default async function CategoryPage({ params }: PageProps<"/products/[category]">) {
+// The page itself does not read the URL. The category is resolved inside <Suspense>, so the shared
+// App Shell (site header, footer, skeleton) is the same for every category link and navigation is instant.
+export default function CategoryPage({ params }: PageProps<"/products/[category]">) {
+  return (
+    <Suspense fallback={<CategoryPageSkeleton />}>
+      <CategoryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryContent({ params }: Pick<PageProps<"/products/[category]">, "params">) {
   const { category: slug } = await params;
   const data = await getCategoryPage(slug);
   if (!data) notFound();
